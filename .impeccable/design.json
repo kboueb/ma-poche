@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T10:25:22.896873+00:00",
+  "title": "Design System: maPoche",
+  "extensions": {
+    "colorMeta": {
+      "emerald-coin": {
+        "role": "primary",
+        "displayName": "Émeraude de la pièce",
+        "tonalRamp": [
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#34d399",
+          "#a7f3d0",
+          "#ecfdf5"
+        ]
+      },
+      "emerald-coin-deep": {
+        "role": "primary",
+        "displayName": "Émeraude profonde",
+        "tonalRamp": [
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#34d399",
+          "#a7f3d0",
+          "#ecfdf5"
+        ]
+      },
+      "emerald-ink": {
+        "role": "primary",
+        "displayName": "Émeraude encre",
+        "tonalRamp": [
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#34d399",
+          "#a7f3d0",
+          "#ecfdf5"
+        ]
+      },
+      "emerald-glow": {
+        "role": "primary",
+        "displayName": "Émeraude lueur",
+        "tonalRamp": [
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#34d399",
+          "#a7f3d0",
+          "#ecfdf5"
+        ]
+      },
+      "amber-ma": {
+        "role": "secondary",
+        "displayName": "Ambre du « ma »",
+        "tonalRamp": [
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fbbf24",
+          "#fde68a",
+          "#fffbeb"
+        ]
+      },
+      "amber-ma-deep": {
+        "role": "secondary",
+        "displayName": "Ambre profond",
+        "tonalRamp": [
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fbbf24",
+          "#fde68a",
+          "#fffbeb"
+        ]
+      },
+      "amber-ink": {
+        "role": "secondary",
+        "displayName": "Ambre encre",
+        "tonalRamp": [
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fbbf24",
+          "#fde68a",
+          "#fffbeb"
+        ]
+      },
+      "amber-glow": {
+        "role": "secondary",
+        "displayName": "Ambre lueur",
+        "tonalRamp": [
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fbbf24",
+          "#fde68a",
+          "#fffbeb"
+        ]
+      },
+      "alert-rose": {
+        "role": "tertiary",
+        "displayName": "Rose d'alerte",
+        "tonalRamp": [
+          "#881337",
+          "#9f1239",
+          "#be123c",
+          "#e11d48",
+          "#f43f5e",
+          "#fb7185",
+          "#fecdd3",
+          "#fff1f2"
+        ]
+      },
+      "alert-rose-glow": {
+        "role": "tertiary",
+        "displayName": "Rose d'alerte (sombre)",
+        "tonalRamp": [
+          "#881337",
+          "#9f1239",
+          "#be123c",
+          "#e11d48",
+          "#f43f5e",
+          "#fb7185",
+          "#fecdd3",
+          "#fff1f2"
+        ]
+      },
+      "paper-ground": {
+        "role": "neutral",
+        "displayName": "Papier fond",
+        "tonalRamp": [
+          "#1e293b",
+          "#475569",
+          "#64748b",
+          "#ced4da",
+          "#dee2e6",
+          "#e9ecef",
+          "#f1f3f5",
+          "#f8f9fa"
+        ]
+      },
+      "paper-surface": {
+        "role": "neutral",
+        "displayName": "Papier surface",
+        "tonalRamp": [
+          "#1e293b",
+          "#475569",
+          "#64748b",
+          "#ced4da",
+          "#dee2e6",
+          "#e9ecef",
+          "#f1f3f5",
+          "#f8f9fa"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Papier surélevé",
+        "tonalRamp": [
+          "#1e293b",
+          "#475569",
+          "#64748b",
+          "#ced4da",
+          "#dee2e6",
+          "#e9ecef",
+          "#f1f3f5",
+          "#f8f9fa"
+        ]
+      },
+      "paper-line": {
+        "role": "neutral",
+        "displayName": "Papier filet",
+        "tonalRamp": [
+          "#1e293b",
+          "#475569",
+          "#64748b",
+          "#ced4da",
+          "#dee2e6",
+          "#e9ecef",
+          "#f1f3f5",
+          "#f8f9fa"
+        ]
+      },
+      "paper-stroke": {
+        "role": "neutral",
+        "displayName": "Papier contour",
+        "tonalRamp": [
+          "#1e293b",
+          "#475569",
+          "#64748b",
+          "#ced4da",
+          "#dee2e6",
+          "#e9ecef",
+          "#f1f3f5",
+          "#f8f9fa"
+        ]
+      },
+      "slate-text": {
+        "role": "neutral",
+        "displayName": "Ardoise texte",
+        "tonalRamp": [
+          "#1e293b",
+          "#475569",
+          "#64748b",
+          "#ced4da",
+          "#dee2e6",
+          "#e9ecef",
+          "#f1f3f5",
+          "#f8f9fa"
+        ]
+      },
+      "slate-text-secondary": {
+        "role": "neutral",
+        "displayName": "Ardoise secondaire",
+        "tonalRamp": [
+          "#1e293b",
+          "#475569",
+          "#64748b",
+          "#ced4da",
+          "#dee2e6",
+          "#e9ecef",
+          "#f1f3f5",
+          "#f8f9fa"
+        ]
+      },
+      "slate-text-muted": {
+        "role": "neutral",
+        "displayName": "Ardoise discrète",
+        "tonalRamp": [
+          "#1e293b",
+          "#475569",
+          "#64748b",
+          "#ced4da",
+          "#dee2e6",
+          "#e9ecef",
+          "#f1f3f5",
+          "#f8f9fa"
+        ]
+      },
+      "ink-ground": {
+        "role": "neutral",
+        "displayName": "Encre fond",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#131318",
+          "#1b1b22",
+          "#26262f",
+          "#34343f",
+          "#4a4a57",
+          "#a1a1aa",
+          "#f4f4f5"
+        ]
+      },
+      "ink-surface": {
+        "role": "neutral",
+        "displayName": "Encre surface",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#131318",
+          "#1b1b22",
+          "#26262f",
+          "#34343f",
+          "#4a4a57",
+          "#a1a1aa",
+          "#f4f4f5"
+        ]
+      },
+      "ink-raised": {
+        "role": "neutral",
+        "displayName": "Encre surélevée",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#131318",
+          "#1b1b22",
+          "#26262f",
+          "#34343f",
+          "#4a4a57",
+          "#a1a1aa",
+          "#f4f4f5"
+        ]
+      },
+      "ink-line": {
+        "role": "neutral",
+        "displayName": "Encre filet",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#131318",
+          "#1b1b22",
+          "#26262f",
+          "#34343f",
+          "#4a4a57",
+          "#a1a1aa",
+          "#f4f4f5"
+        ]
+      },
+      "ink-stroke": {
+        "role": "neutral",
+        "displayName": "Encre contour",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#131318",
+          "#1b1b22",
+          "#26262f",
+          "#34343f",
+          "#4a4a57",
+          "#a1a1aa",
+          "#f4f4f5"
+        ]
+      },
+      "zinc-text": {
+        "role": "neutral",
+        "displayName": "Zinc texte",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#131318",
+          "#1b1b22",
+          "#26262f",
+          "#34343f",
+          "#4a4a57",
+          "#a1a1aa",
+          "#f4f4f5"
+        ]
+      },
+      "zinc-text-secondary": {
+        "role": "neutral",
+        "displayName": "Zinc secondaire",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#131318",
+          "#1b1b22",
+          "#26262f",
+          "#34343f",
+          "#4a4a57",
+          "#a1a1aa",
+          "#f4f4f5"
+        ]
+      },
+      "zinc-text-muted": {
+        "role": "neutral",
+        "displayName": "Zinc discret",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#131318",
+          "#1b1b22",
+          "#26262f",
+          "#34343f",
+          "#4a4a57",
+          "#a1a1aa",
+          "#f4f4f5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Chiffre principal d'un accueil."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titre de page, un par écran."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Titre de section dans une carte."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Listes, formulaires, texte courant."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Métadonnées, libellés de champs, sous-onglets."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Chiffres clés et montants, chiffres tabulaires."
+      }
+    },
+    "shadows": [
+      {
+        "name": "button-primary",
+        "value": "0 10px 15px -3px rgb(16 185 129 / 0.2)",
+        "purpose": "Sous le bouton principal."
+      },
+      {
+        "name": "fab-space",
+        "value": "0 6px 16px -6px rgb(var(--space-fill) / 0.6)",
+        "purpose": "Sous le « + » mobile, teinté de la couleur d'espace."
+      },
+      {
+        "name": "switch-thumb",
+        "value": "0 1px 2px rgb(0 0 0 / 0.08)",
+        "purpose": "Indicateur actif de la bascule Perso/Pro."
+      },
+      {
+        "name": "card-hover-glow",
+        "value": "0 8px 24px -8px rgb(16 185 129 / 0.4)",
+        "purpose": "Carte cliquable au survol."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "transform scale(0.97), 150ms",
+        "purpose": "Réponse à l'appui des boutons."
+      },
+      {
+        "name": "spring-switch",
+        "value": "spring damping 32, stiffness 420",
+        "purpose": "Glissement de l'indicateur Perso/Pro."
+      },
+      {
+        "name": "sheet",
+        "value": "spring damping 28, stiffness 350",
+        "purpose": "Feuilles et modales montant du bas."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrées et splash."
+      },
+      {
+        "name": "fade-up",
+        "value": "450ms cubic-bezier(0.22, 1, 0.36, 1), décalage 60ms",
+        "purpose": "Apparition en cascade des blocs ; coupée si prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action principale de la page (Nouvelle transaction, Nouvelle facture).",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>Nouvelle transaction</button>",
+      "css": ":host{--space:4 120 87;--space-fill:5 150 105;font-family:'DM Sans',system-ui,sans-serif}.ds-btn-primary{display:inline-flex;align-items:center;gap:8px;background:#059669;color:#fff;font:500 14px 'DM Sans',system-ui;padding:10px 16px;border:0;border-radius:12px;box-shadow:0 10px 15px -3px rgb(16 185 129/.2);cursor:pointer;transition:background .15s,transform .15s}.ds-btn-primary:hover{background:#047857}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid rgb(5 150 105/.7);outline-offset:2px}"
+    },
+    {
+      "name": "Bouton secondaire",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Actions annexes (Importer CSV).",
+      "html": "<button class=\"ds-btn-secondary\">Importer CSV</button>",
+      "css": ".ds-btn-secondary{background:#fff;color:#1e293b;font:500 14px 'DM Sans',system-ui;padding:10px 16px;border:1px solid #dee2e6;border-radius:12px;cursor:pointer;transition:background .15s,transform .15s}.ds-btn-secondary:hover{background:#f1f3f5}.ds-btn-secondary:active{transform:scale(.97)}.ds-btn-secondary:focus-visible{outline:2px solid rgb(5 150 105/.7);outline-offset:2px}"
+    },
+    {
+      "name": "Champ de recherche",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Champ standard, fond surélevé.",
+      "html": "<label class=\"ds-field\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input placeholder=\"Rechercher…\"></label>",
+      "css": ".ds-field{display:flex;align-items:center;gap:8px;background:#f1f3f5;border:1px solid #dee2e6;border-radius:12px;padding:10px 16px;color:#64748b;transition:border-color .15s,box-shadow .15s}.ds-field input{border:0;background:transparent;outline:0;font:400 14px 'DM Sans',system-ui;color:#1e293b;flex:1}.ds-field:focus-within{border-color:#10b981;box-shadow:0 0 0 1px rgb(16 185 129/.3)}"
+    },
+    {
+      "name": "Bascule Perso / Pro",
+      "kind": "custom",
+      "refersTo": "nav-item",
+      "description": "Signature : deux espaces, deux couleurs du logo, compteur de retards côté Pro.",
+      "html": "<div class=\"ds-switch\"><button class=\"on\"><i class=\"dot perso\"></i>Perso</button><button><i class=\"dot pro\"></i>Pro<b>1</b></button></div>",
+      "css": ".ds-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;width:232px;background:#f1f3f5;border:1px solid #e9ecef;border-radius:12px}.ds-switch button{display:flex;align-items:center;justify-content:center;gap:8px;height:36px;border:0;border-radius:8px;background:transparent;color:#64748b;font:600 14px 'DM Sans',system-ui;cursor:pointer}.ds-switch button:hover{color:#475569}.ds-switch button.on{background:#fff;color:#1e293b;box-shadow:0 1px 2px rgb(0 0 0/.08)}.ds-switch .dot{width:8px;height:8px;border-radius:50%;opacity:.4}.ds-switch .on .dot{opacity:1}.dot.perso{background:#059669}.dot.pro{background:#d97706}.ds-switch b{min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#f43f5e;color:#fff;font:600 11px/18px 'DM Sans';font-feature-settings:'tnum'}"
+    },
+    {
+      "name": "Entrée de navigation active",
+      "kind": "nav",
+      "refersTo": "nav-item-active-perso",
+      "description": "Entrée active à la couleur d'espace, sous-pages dépliées sur un rail.",
+      "html": "<nav class=\"ds-nav\"><a class=\"on\">Transactions</a><div class=\"sub\"><a class=\"cur\">Toutes</a><a>Récurrentes</a></div><a>Comptes</a><a>Factures<span>1</span></a></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;gap:2px;width:232px;font-family:'DM Sans',system-ui}.ds-nav>a{display:flex;align-items:center;height:36px;padding:0 12px;border-radius:8px;font:500 14px 'DM Sans';color:#475569;cursor:pointer}.ds-nav>a:hover{background:#f1f3f5;color:#1e293b}.ds-nav>a.on{background:rgb(4 120 87/.1);color:#047857}.ds-nav .sub{margin:2px 0 4px 21px;padding-left:12px;border-left:1px solid #e9ecef;display:flex;flex-direction:column}.ds-nav .sub a{height:32px;display:flex;align-items:center;padding:0 8px;font-size:13px;color:#64748b}.ds-nav .sub a.cur{color:#1e293b;font-weight:600}.ds-nav span{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:rgb(244 63 94/.15);color:#e11d48;font:600 11px/20px 'DM Sans';text-align:center}"
+    },
+    {
+      "name": "Rangée de chiffres",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Chiffres clés d'une page sur une seule surface à filets.",
+      "html": "<section class=\"ds-statrow\"><div><p>Brouillons</p><strong>1</strong></div><div><p>En attente (3)</p><strong>8 340 000 FCFA</strong></div><div><p>Encaissé ce mois</p><strong class=\"pos\">680 000 FCFA</strong></div></section>",
+      "css": ".ds-statrow{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid #e9ecef;border-radius:16px;font-family:'DM Sans',system-ui}.ds-statrow div{padding:20px}.ds-statrow div+div{border-left:1px solid #e9ecef}.ds-statrow p{margin:0;font-size:14px;color:#64748b}.ds-statrow strong{display:block;margin-top:4px;font-size:20px;font-weight:600;color:#1e293b;font-feature-settings:'tnum' 1,'lnum' 1;white-space:nowrap}.ds-statrow .pos{color:#047857}"
+    },
+    {
+      "name": "Badge de statut",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Statut de facture ; rouge réservé au retard.",
+      "html": "<span class=\"ds-badge warn\">Envoyée</span> <span class=\"ds-badge late\">En retard</span> <span class=\"ds-badge ok\">Payée</span>",
+      "css": ".ds-badge{display:inline-flex;font:600 10px 'DM Sans',system-ui;padding:2px 8px;border-radius:9999px;border:1px solid}.ds-badge.warn{background:rgb(245 158 11/.1);color:#b45309;border-color:rgb(245 158 11/.2)}.ds-badge.late{background:rgb(244 63 94/.1);color:#e11d48;border-color:rgb(244 63 94/.2)}.ds-badge.ok{background:rgb(16 185 129/.1);color:#047857;border-color:rgb(16 185 129/.2)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Pièce et la poche",
+    "overview": "Le logo est une pièce dont deux fentes dessinent un **m** : *ma* pièce, *mon* argent. Le système en tire sa logique entière. L'argent d'un freelance vit dans deux poches d'un même vêtement : **Perso** et **Pro**. Chaque poche a sa couleur, prise au logo lui-même : l'**émeraude de la pièce** pour Perso, l'**ambre du « ma »** pour Pro. On ne les mélange jamais dans la navigation, mais on reconnaît d'un coup d'œil dans laquelle on a la main.\n\nL'interface est un outil de travail hebdomadaire, en clair comme en sombre, sur Mac (Tauri), dans le navigateur et en PWA sur téléphone. Elle est douce et tactile : des angles arrondis généreux, des surfaces qui répondent à l'appui, des transitions à ressort, mais jamais de décor. La densité reste celle d'un registre : les montants d'abord, alignés, lisibles, toujours suivis de leur devise.\n\nLa couleur est un signal, pas une ambiance. Hors de la couleur d'espace, seul le rouge parle, et il ne parle que de retard ou d'erreur. Rejetés explicitement : violet et indigo, dégradés décoratifs, filigranes, monospace pour les chiffres, cartes identiques à la chaîne.",
+    "keyCharacteristics": [
+      "Deux espaces, deux couleurs du logo : émeraude Perso, ambre Pro, posées par `data-space` sur `<html>`.",
+      "Chiffres en DM Sans à chiffres tabulaires, jamais en monospace.",
+      "Surfaces plates à filets, une carte par sujet ; les chiffres clés partagent une surface.",
+      "Arrondis doux (8 à 20 px), réponse tactile à l'appui (échelle 0,97), ressorts courts.",
+      "Rouge réservé aux retards et aux erreurs ; dépenses en couleur neutre."
+    ],
+    "rules": [
+      {
+        "name": "The Two Pockets Rule",
+        "body": "La couleur d'espace (`--space`, `--space-fill`) marque l'entrée active, la bascule Perso/Pro, le « + » mobile, l'onglet actif, l'anneau de focus et la sélection de texte. Elle ne sert jamais à décorer une carte ni à colorer un montant.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Spend Rule",
+        "body": "Une dépense s'affiche en couleur de texte normale, un revenu en émeraude. Le rouge est réservé au retard et à l'erreur : s'il apparaît, c'est qu'il faut agir.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Violet Rule",
+        "body": "Pas de violet ni d'indigo, nulle part (graphiques compris). La palette de graphiques commence par l'émeraude et l'ambre.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "Tout montant utilise `font-num` (DM Sans, `tnum` + `lnum`) pour que les colonnes s'alignent. Jamais de monospace, jamais de gras simulé.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "Pas de petit libellé en capitales espacées au-dessus d'un titre ; le libellé d'un chiffre est en casse normale, en couleur discrète.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Horizontal Scroll Rule",
+        "body": "À 390px de large, aucune page ne défile horizontalement, sauf un carrousel qui l'annonce (Kanban des missions).",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat At Rest Rule",
+        "body": "Une surface au repos n'a pas d'ombre. Le relief apparaît pour répondre : survol d'une carte cliquable, appui, ouverture d'une feuille.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** poser la couleur d'espace via `--space` / `--space-fill` (classes `text-space`, `bg-space/10`, `bg-space-fill`), jamais en dur.",
+      "**Do** écrire chaque montant en `font-num` avec sa devise (« 1 250 000 FCFA »).",
+      "**Do** grouper les chiffres clés d'une page dans `StatRow` ; un accueil dans `SummaryBand`.",
+      "**Do** soigner clair et sombre au même niveau : chaque couleur d'accent a sa variante encre (clair) et lueur (sombre).",
+      "**Do** donner aux pages d'onglets frères la même largeur de conteneur."
+    ],
+    "donts": [
+      "**Don't** utiliser de violet, d'indigo ni de dégradé décoratif.",
+      "**Don't** colorer une dépense en rouge ; le rouge signifie retard ou erreur.",
+      "**Don't** afficher un montant en DM Mono ni en monospace.",
+      "**Don't** poser de filigrane, d'icône géante translucide ou de bordure latérale colorée sur une carte.",
+      "**Don't** mélanger Perso et Pro dans une même navigation ; une nouvelle page rejoint un onglet existant avant d'avoir sa propre entrée."
+    ]
+  }
+}

@@ -268,7 +268,7 @@ export default function SettingsPage() {
                   value={provisionRate}
                   onChange={(e) => setProvisionRate(Number(e.target.value) || 0)}
                   aria-label="Taux de provision en pourcentage"
-                  className="w-16 bg-surface-2 border border-surface-3 rounded-lg px-2 py-1.5 text-sm font-num text-right focus:border-brand-500 outline-none"
+                  className="w-16 bg-surface-2 border border-surface-3 rounded-lg px-2 py-1.5 text-sm font-num text-right focus:border-space-fill/70 outline-none"
                 />
                 <span className="text-sm text-text-muted">%</span>
               </div>
@@ -331,7 +331,7 @@ export default function SettingsPage() {
                   type="number" min={1} max={24} step={0.5}
                   value={hoursPerDay}
                   onChange={(e) => setHoursPerDay(Number(e.target.value) || 7)}
-                  className="w-14 bg-surface-1 border border-surface-3 rounded-lg px-2 py-1 font-num text-right outline-none focus:border-brand-500"
+                  className="w-14 bg-surface-1 border border-surface-3 rounded-lg px-2 py-1 font-num text-right outline-none focus:border-space-fill/70"
                 />
               </label>
               <label className="flex items-center justify-between gap-2 rounded-xl bg-surface-2 px-3 py-2 text-xs">
@@ -340,7 +340,7 @@ export default function SettingsPage() {
                   type="number" min={1} max={31} step={1}
                   value={capacityDaysPerMonth}
                   onChange={(e) => setCapacityDaysPerMonth(Number(e.target.value) || 18)}
-                  className="w-14 bg-surface-1 border border-surface-3 rounded-lg px-2 py-1 font-num text-right outline-none focus:border-brand-500"
+                  className="w-14 bg-surface-1 border border-surface-3 rounded-lg px-2 py-1 font-num text-right outline-none focus:border-space-fill/70"
                 />
               </label>
             </div>

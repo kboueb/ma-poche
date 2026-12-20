@@ -13,14 +13,17 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: React.ReactNode;
 }
 
-const base = "inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50";
+// Doux et tactile : la réponse arrive à l'appui (pas au relâché), le survol n'existe qu'à la souris.
+const base = "inline-flex items-center justify-center gap-2 font-medium rounded-xl select-none touch-manipulation transition-[transform,background-color,box-shadow,border-color] duration-150 ease-out active:duration-75 active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 outline-none focus-visible:ring-4 focus-visible:ring-space-fill/25";
 
 const variants: Record<Variant, string> = {
-  // Mode clair : émeraude foncée (#059669) pour que le texte blanc reste lisible
-  primary: "bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white shadow-lg shadow-brand-500/20",
-  secondary: "bg-surface-1 text-text-primary border border-surface-4 hover:bg-surface-2 dark:bg-surface-2 dark:hover:bg-surface-3",
-  ghost: "bg-transparent text-text-secondary hover:bg-surface-2 hover:text-text-primary",
-  danger: "bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20",
+  // Reflet en haut (la lumière accroche la matière) + ombre décalée douce ; s'aplatit à l'appui.
+  primary:
+    "bg-brand-600 dark:bg-brand-500 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_6px_14px_-6px_rgb(5_150_105/0.55)] [@media(hover:hover)]:hover:bg-brand-700 dark:[@media(hover:hover)]:hover:bg-brand-600 active:shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_2px_6px_-3px_rgb(5_150_105/0.5)]",
+  secondary:
+    "bg-surface-1 text-text-primary border border-surface-4 shadow-[0_1px_2px_rgb(0_0_0/0.05)] dark:bg-surface-2 [@media(hover:hover)]:hover:bg-surface-2 dark:[@media(hover:hover)]:hover:bg-surface-3 active:bg-surface-3 active:shadow-none",
+  ghost: "bg-transparent text-text-secondary [@media(hover:hover)]:hover:bg-surface-2 [@media(hover:hover)]:hover:text-text-primary active:bg-surface-3",
+  danger: "bg-rose-500/10 text-rose-400 border border-rose-500/20 [@media(hover:hover)]:hover:bg-rose-500/20 active:bg-rose-500/25",
 };
 
 const sizes: Record<Size, string> = {

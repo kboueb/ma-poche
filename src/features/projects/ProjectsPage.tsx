@@ -1003,7 +1003,7 @@ export default function ProjectsPage() {
                     onChange={(e) => setMTitle(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter") addNewMilestone(); }}
                     placeholder="Nouveau jalon : devis validé, livraison V1..."
-                    className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-brand-500"
+                    className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-space-fill/70"
                   />
                   <div className="flex gap-2">
                     <Select

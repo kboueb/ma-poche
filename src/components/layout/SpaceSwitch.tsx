@@ -40,7 +40,7 @@ export function SpaceSwitch({ size = "md", onSwitch }: { size?: "sm" | "md"; onS
               if (!active) navigate(lastPath[s] ?? SPACES[s].home);
               onSwitch?.();
             }}
-            className={`relative flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors ${
+            className={`press relative flex items-center justify-center gap-2 rounded-lg font-semibold touch-manipulation ${
               size === "sm" ? "h-8 text-[13px]" : "h-9 text-sm"
             } ${active ? "text-text-primary" : "text-text-muted hover:text-text-secondary"}`}
           >
@@ -48,7 +48,8 @@ export function SpaceSwitch({ size = "md", onSwitch }: { size?: "sm" | "md"; onS
               <motion.span
                 layoutId={layoutId}
                 className="absolute inset-0 rounded-lg bg-surface-1 dark:bg-surface-4 shadow-[0_1px_2px_rgb(0_0_0/0.08)]"
-                transition={reduceMotion ? { duration: 0 } : { type: "spring", damping: 32, stiffness: 420 }}
+                // Amorti critique (pas de rebond) : le geste n'a pas d'élan
+                transition={reduceMotion ? { duration: 0 } : { type: "spring", bounce: 0, duration: 0.35 }}
               />
             )}
             <span className="relative flex items-center gap-2">

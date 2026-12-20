@@ -292,18 +292,18 @@ export default function QuotesPage() {
                     value={l.label}
                     onChange={(e) => updateLine(i, { label: e.target.value })}
                     placeholder="Prestation"
-                    className="flex-1 min-w-[160px] bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-brand-500"
+                    className="flex-1 min-w-[160px] bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-space-fill/70"
                   />
                   <input
                     value={l.qty}
                     onChange={(e) => updateLine(i, { qty: e.target.value })}
                     placeholder="Qté"
-                    className="w-16 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs font-num outline-none focus:border-brand-500"
+                    className="w-16 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs font-num outline-none focus:border-space-fill/70"
                   />
                   <select
                     value={l.unit}
                     onChange={(e) => updateLine(i, { unit: e.target.value })}
-                    className="w-24 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none focus:border-brand-500"
+                    className="w-24 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none focus:border-space-fill/70"
                   >
                     {UNITS.map((u) => <option key={u.value} value={u.value}>{u.label}</option>)}
                   </select>
@@ -311,7 +311,7 @@ export default function QuotesPage() {
                     value={l.price}
                     onChange={(e) => updateLine(i, { price: e.target.value })}
                     placeholder="P.U. HT"
-                    className="w-24 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs font-num outline-none focus:border-brand-500"
+                    className="w-24 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs font-num outline-none focus:border-space-fill/70"
                   />
                   <button
                     onClick={() => setLines((ls) => ls.filter((_, idx) => idx !== i))}
@@ -428,7 +428,7 @@ export default function QuotesPage() {
 
             {detail.status === "draft" && (
               <div className="flex flex-wrap sm:flex-nowrap gap-2">
-                <input value={nLabel} onChange={(e) => setNLabel(e.target.value)} placeholder="Nouvelle ligne..." className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-brand-500" />
+                <input value={nLabel} onChange={(e) => setNLabel(e.target.value)} placeholder="Nouvelle ligne..." className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-space-fill/70" />
                 <input value={nQty} onChange={(e) => setNQty(e.target.value)} placeholder="Qté" className="w-14 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none" />
                 <select value={nUnit} onChange={(e) => setNUnit(e.target.value)} className="w-24 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none">
                   {UNITS.map((u) => <option key={u.value} value={u.value}>{u.label}</option>)}

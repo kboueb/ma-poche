@@ -251,7 +251,7 @@ export default function TransactionForm({ onClose, accounts, categories, initial
             onChange={(e) => setTagInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addTag(); } }}
             placeholder="Ajouter un tag..."
-            className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-1.5 text-xs text-text-primary placeholder:text-text-muted outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/30"
+            className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-1.5 text-xs text-text-primary placeholder:text-text-muted outline-none focus:border-space-fill/70 focus:ring-4 focus:ring-space-fill/15 [@media(hover:hover)]:hover:border-surface-5"
           />
           <Button type="button" size="sm" variant="ghost" onClick={addTag}>Ajouter</Button>
         </div>

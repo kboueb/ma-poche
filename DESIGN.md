@@ -136,7 +136,7 @@ La couleur est un signal, pas une ambiance. Hors de la couleur d'espace, seul le
 - Deux espaces, deux couleurs du logo : émeraude Perso, ambre Pro, posées par `data-space` sur `<html>`.
 - Chiffres en DM Sans à chiffres tabulaires, jamais en monospace.
 - Surfaces plates à filets, une carte par sujet ; les chiffres clés partagent une surface.
-- Arrondis doux (8 à 20 px), réponse tactile à l'appui (échelle 0,97), ressorts courts.
+- Arrondis doux (8 à 20 px), réponse tactile dès l'appui (échelle 0,97), ressorts amortis, feuilles qu'on tire pour fermer.
 - Rouge réservé aux retards et aux erreurs ; dépenses en couleur neutre.
 
 ## Colors
@@ -218,7 +218,7 @@ Formes douces et constantes : 8px pour les lignes de navigation et petits contr�
 Doux et tactiles : ils s'enfoncent à l'appui.
 - **Shape:** arrondi doux (12px).
 - **Primary:** aplat émeraude (#059669 en clair, #10b981 en sombre), texte blanc, 10px 16px, ombre douce teintée.
-- **Hover / Focus:** aplat un cran plus foncé ; à l'appui, échelle 0,97 ; focus clavier par anneau de 2px à la couleur d'espace, décalé de 2px.
+- **Hover / Focus:** survol seulement à la souris (`@media (hover: hover)`), aplat un cran plus foncé. La réponse arrive à l'appui, pas au relâché : échelle 0,97 en 75ms, l'ombre s'aplatit. Reflet blanc d'un pixel en haut du bouton principal. Focus clavier : halo de 4px à la couleur d'espace.
 - **Secondary:** surface avec contour (#dee2e6), texte normal. **Ghost:** transparent, fond surélevé au survol. **Danger:** rose à 10% avec texte rose.
 
 ### Chips
@@ -228,18 +228,21 @@ Doux et tactiles : ils s'enfoncent à l'appui.
 ### Cards / Containers
 - **Corner Style:** 16px.
 - **Background:** surface (#ffffff / #131318).
-- **Shadow Strategy:** aucune au repos (voir Elevation & Depth) ; cliquable, contour émeraude à 35% et lueur douce au survol, échelle 0,99 à l'appui.
+- **Shadow Strategy:** aucune au repos (voir Elevation & Depth) ; cliquable, elle se soulève de 2px avec une ombre douce teintée de la couleur d'espace à la souris, et s'enfonce (échelle 0,985) à l'appui.
 - **Border:** filet d'un pixel.
 - **Internal Padding:** 20px.
 
 ### Inputs / Fields
 - **Style:** fond surélevé, contour d'un pixel, 12px d'arrondi, 14px de texte (16px sur écran tactile pour éviter le zoom iOS).
-- **Focus:** contour émeraude et halo d'un pixel à 30%.
+- **Focus:** contour à la couleur d'espace et halo doux de 4px à 15% ; à la souris, le contour fonce au survol.
 - **Error / Disabled:** contour rose et message rose sous le champ ; désactivé à 50% d'opacité.
 
 ### Navigation
 - **Barre latérale :** lignes de 36px, icône 18px, texte 14px. Active : fond à la couleur d'espace à 10%, texte et icône à la couleur d'espace ; ses sous-pages se déplient dessous, sur un rail d'un pixel. Badge rose de retard sur « Factures ».
 - **Mobile :** barre du bas de 64px plus la zone sûre ; libellés 11px ; « + » central de 48px en aplat de couleur d'espace, qui crée une transaction en Perso et une facture en Pro.
+
+### Feuilles et dialogues
+Sur mobile, toute modale est une feuille qui monte du bas (ressort à léger rebond, 0,35s) et redescend par le même chemin. On l'attrape par la poignée ou l'en-tête : elle suit le doigt, résiste vers le haut, et se ferme si l'élan projeté dépasse 40% de sa hauteur ; sinon elle revient. Le voile s'éclaircit pendant qu'on tire. Sur desktop, dialogue centré qui apparaît par une légère mise à l'échelle (0,96 vers 1), sans rebond. Mouvement réduit : simple fondu.
 
 ### Bascule Perso / Pro (signature)
 Deux boutons côte à côte dans un rail surélevé. Chacun porte une pastille de 8px à sa couleur (émeraude, ambre), pleine quand l'espace est actif, à 40% sinon. L'indicateur actif glisse d'un bouton à l'autre sur un ressort court. Le côté Pro porte un compteur rose des échéances en retard, visible même depuis Perso. Basculer ramène à la dernière page visitée dans l'espace.

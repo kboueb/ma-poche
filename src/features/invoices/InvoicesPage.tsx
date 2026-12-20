@@ -360,7 +360,7 @@ export default function InvoicesPage() {
             const t = totals(inv.items || [], Number(inv.vat_rate));
             const overdue = inv.status === "sent" && inv.due_date && new Date(inv.due_date) < new Date(new Date().toISOString().slice(0, 10));
             return (
-              <div key={inv.id} onClick={() => setDetail(inv)} className="flex items-center gap-3 px-4 py-3 hover:bg-surface-2 cursor-pointer transition-colors">
+              <div key={inv.id} onClick={() => setDetail(inv)} className="flex items-center gap-3 px-4 py-3 [@media(hover:hover)]:hover:bg-surface-2 active:bg-surface-3 cursor-pointer transition-colors">
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold truncate">{inv.project?.client_name || "Sans client"}</p>
                   <p className="text-xs text-text-muted truncate">
@@ -487,9 +487,9 @@ export default function InvoicesPage() {
             <p className="text-xs font-semibold text-text-secondary">Lignes libres</p>
             {freeLines.map((l, i) => (
               <div key={i} className="flex gap-2">
-                <input value={l.label} onChange={(e) => setFreeLines((f) => f.map((x, j) => j === i ? { ...x, label: e.target.value } : x))} placeholder="Libellé" className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-brand-500" />
-                <input value={l.qty} onChange={(e) => setFreeLines((f) => f.map((x, j) => j === i ? { ...x, qty: e.target.value } : x))} placeholder="Qté" className="w-16 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none focus:border-brand-500" />
-                <input value={l.price} onChange={(e) => setFreeLines((f) => f.map((x, j) => j === i ? { ...x, price: e.target.value } : x))} placeholder="P.U." className="w-24 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none focus:border-brand-500" />
+                <input value={l.label} onChange={(e) => setFreeLines((f) => f.map((x, j) => j === i ? { ...x, label: e.target.value } : x))} placeholder="Libellé" className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-space-fill/70" />
+                <input value={l.qty} onChange={(e) => setFreeLines((f) => f.map((x, j) => j === i ? { ...x, qty: e.target.value } : x))} placeholder="Qté" className="w-16 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none focus:border-space-fill/70" />
+                <input value={l.price} onChange={(e) => setFreeLines((f) => f.map((x, j) => j === i ? { ...x, price: e.target.value } : x))} placeholder="P.U." className="w-24 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none focus:border-space-fill/70" />
                 <button onClick={() => setFreeLines((f) => f.filter((_, j) => j !== i))} className="p-2 text-text-muted hover:text-rose-400"><XCircle className="w-4 h-4" /></button>
               </div>
             ))}
@@ -512,13 +512,13 @@ export default function InvoicesPage() {
             <div className="space-y-1.5">
               {cPayments.map((p, i) => (
                 <div key={i} className="flex gap-2 items-center">
-                  <input value={p.label} onChange={(e) => setCPayments((f) => f.map((x, j) => j === i ? { ...x, label: e.target.value } : x))} placeholder="Libellé (ex: Acompte)" className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-brand-500" />
+                  <input value={p.label} onChange={(e) => setCPayments((f) => f.map((x, j) => j === i ? { ...x, label: e.target.value } : x))} placeholder="Libellé (ex: Acompte)" className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-space-fill/70" />
                   <div className="relative w-20">
-                    <input value={p.percent} onChange={(e) => setCPayments((f) => f.map((x, j) => j === i ? { ...x, percent: e.target.value } : x))} placeholder="%" type="number" step="0.01" className="w-full bg-surface-2 border border-surface-4 rounded-xl pl-2 pr-6 py-2 text-xs outline-none focus:border-brand-500" />
+                    <input value={p.percent} onChange={(e) => setCPayments((f) => f.map((x, j) => j === i ? { ...x, percent: e.target.value } : x))} placeholder="%" type="number" step="0.01" className="w-full bg-surface-2 border border-surface-4 rounded-xl pl-2 pr-6 py-2 text-xs outline-none focus:border-space-fill/70" />
                     <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-text-muted">%</span>
                   </div>
                   <span className="w-20 text-right text-[11px] font-num text-text-secondary">{formatCurrency(previewPayments[i]?.amount_due || 0)}</span>
-                  <input type="date" value={p.due_date} onChange={(e) => setCPayments((f) => f.map((x, j) => j === i ? { ...x, due_date: e.target.value } : x))} className="w-32 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none focus:border-brand-500" />
+                  <input type="date" value={p.due_date} onChange={(e) => setCPayments((f) => f.map((x, j) => j === i ? { ...x, due_date: e.target.value } : x))} className="w-32 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none focus:border-space-fill/70" />
                   <button onClick={() => setCPayments((f) => f.filter((_, j) => j !== i))} className="p-2 text-text-muted hover:text-rose-400" aria-label="Retirer l'échéance"><XCircle className="w-4 h-4" /></button>
                 </div>
               ))}
@@ -654,9 +654,9 @@ export default function InvoicesPage() {
                   })()}
                   {(liveDetail.status === "draft" || liveDetail.status === "sent") && (
                     <div className="flex gap-2 mt-2 print-hide">
-                      <input value={npLabel} onChange={(e) => setNpLabel(e.target.value)} placeholder="Nouvelle échéance..." className="flex-1 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none focus:border-brand-500" />
-                      <input value={npAmount} onChange={(e) => setNpAmount(e.target.value)} placeholder="Montant" type="number" step="0.01" className="w-24 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none focus:border-brand-500" />
-                      <input value={npDue} onChange={(e) => setNpDue(e.target.value)} type="date" className="w-32 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none focus:border-brand-500" />
+                      <input value={npLabel} onChange={(e) => setNpLabel(e.target.value)} placeholder="Nouvelle échéance..." className="flex-1 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none focus:border-space-fill/70" />
+                      <input value={npAmount} onChange={(e) => setNpAmount(e.target.value)} placeholder="Montant" type="number" step="0.01" className="w-24 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none focus:border-space-fill/70" />
+                      <input value={npDue} onChange={(e) => setNpDue(e.target.value)} type="date" className="w-32 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none focus:border-space-fill/70" />
                       <button onClick={handleAddPayment} className="text-xs text-brand-600 hover:underline flex items-center gap-1"><Plus className="w-3 h-3" /> Ajouter</button>
                     </div>
                   )}
@@ -674,7 +674,7 @@ export default function InvoicesPage() {
 
             {liveDetail.status === "draft" && (
               <div className="flex gap-2">
-                <input value={nLabel} onChange={(e) => setNLabel(e.target.value)} placeholder="Nouvelle ligne..." className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-brand-500" />
+                <input value={nLabel} onChange={(e) => setNLabel(e.target.value)} placeholder="Nouvelle ligne..." className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-space-fill/70" />
                 <input value={nQty} onChange={(e) => setNQty(e.target.value)} placeholder="Qté" className="w-16 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none" />
                 <input value={nPrice} onChange={(e) => setNPrice(e.target.value)} placeholder="P.U." className="w-24 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none" />
                 <Button size="sm" onClick={() => {

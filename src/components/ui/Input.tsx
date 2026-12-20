@@ -18,8 +18,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         <input
           ref={ref}
           className={twMerge(clsx(
-            "w-full bg-surface-2 border border-surface-4 rounded-xl px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted outline-none transition-colors",
-            "focus:border-brand-500 focus:ring-1 focus:ring-brand-500/30",
+            "w-full bg-surface-2 border border-surface-4 rounded-xl px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted outline-none transition-[border-color,box-shadow] duration-150",
+            "focus:border-space-fill/70 focus:ring-4 focus:ring-space-fill/15 [@media(hover:hover)]:hover:border-surface-5",
             icon && "pl-10",
             suffix && "pr-10",
             error && "border-rose-500 focus:border-rose-500 focus:ring-rose-500/30",

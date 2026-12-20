@@ -19,7 +19,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           className={twMerge(clsx(
             "w-full bg-surface-2 border border-surface-4 rounded-xl px-4 py-2.5 pr-10 text-sm text-text-primary outline-none transition-colors appearance-none",
-            "focus:border-brand-500 focus:ring-1 focus:ring-brand-500/30",
+            "focus:border-space-fill/70 focus:ring-4 focus:ring-space-fill/15 [@media(hover:hover)]:hover:border-surface-5",
             error && "border-rose-500",
             className,
           ))}

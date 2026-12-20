@@ -213,7 +213,7 @@ export default function TimePage() {
                 value={stopDesc}
                 onChange={(e) => setStopDesc(e.target.value)}
                 placeholder="Note (optionnel)..."
-                className="flex-1 sm:w-48 bg-surface-1 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-brand-500"
+                className="flex-1 sm:w-48 bg-surface-1 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-space-fill/70"
               />
               <Button onClick={() => { stopTimer(stopDesc || undefined); setStopDesc(""); }} icon={<Square className="w-4 h-4" />}>Stop</Button>
             </div>

@@ -83,7 +83,7 @@ export default function DebtSimulatorPage() {
                   step="10"
                   value={extra}
                   onChange={(e) => setExtra(e.target.value)}
-                  className="w-32 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-sm font-num outline-none focus:border-brand-500"
+                  className="w-32 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-sm font-num outline-none focus:border-space-fill/70"
                 />
                 <span className="text-xs text-text-muted">/ mois en plus des mensualités</span>
               </div>

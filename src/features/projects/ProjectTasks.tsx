@@ -93,7 +93,7 @@ export default function ProjectTasks({ projectId, hourlyRate }: Props) {
           onChange={(e) => setNewTitle(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") handleAdd(); }}
           placeholder="Nouvelle tâche : livraison V1, réunion client..."
-          className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-brand-500"
+          className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-space-fill/70"
         />
         <Button size="sm" onClick={handleAdd}>Ajouter</Button>
       </div>

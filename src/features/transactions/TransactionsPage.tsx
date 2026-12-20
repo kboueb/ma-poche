@@ -230,7 +230,7 @@ export default function TransactionsPage() {
                   <div
                     key={t.id}
                     ref={(el) => { if (el) rowRefs.current.set(t.id, el); else rowRefs.current.delete(t.id); }}
-                    className={`flex items-center gap-3 px-4 py-3 hover:bg-surface-2 transition-colors cursor-pointer group ${selected.has(t.id) ? "bg-space/5" : ""} ${highlightId === t.id ? "ring-2 ring-brand-500 bg-brand-500/10 rounded-xl" : ""}`}
+                    className={`flex items-center gap-3 px-4 py-3 [@media(hover:hover)]:hover:bg-surface-2 active:bg-surface-3 transition-colors cursor-pointer group ${selected.has(t.id) ? "bg-space/5" : ""} ${highlightId === t.id ? "ring-2 ring-brand-500 bg-brand-500/10 rounded-xl" : ""}`}
                     onClick={(e) => {
                       if ((e.target as HTMLElement).closest("button")) return;
                       setEditingTx(t);

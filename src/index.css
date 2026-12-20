@@ -135,15 +135,33 @@
     border: 1px solid var(--card-border);
     border-radius: 16px;
   }
+  /* Carte cliquable : se soulève à la souris, s'enfonce à l'appui (instantané). */
   .card-interactive {
-    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
   }
-  .card-interactive:hover {
-    border-color: rgb(16 185 129 / 0.35);
-    box-shadow: var(--glow-brand);
+  @media (hover: hover) {
+    .card-interactive:hover {
+      transform: translateY(-2px);
+      border-color: rgb(var(--space-fill) / 0.35);
+      box-shadow: 0 10px 24px -12px rgb(var(--space-fill) / 0.35), 0 2px 6px -2px rgb(0 0 0 / 0.06);
+    }
   }
   .card-interactive:active {
-    transform: scale(0.99);
+    transform: scale(0.985);
+    transition-duration: 0.08s;
+    box-shadow: none;
+  }
+
+  /* Réponse tactile générique (lignes de liste, entrées de navigation) */
+  .press {
+    transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
+  }
+  .press:active { transform: scale(0.98); transition-duration: 0.06s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-interactive, .card-interactive:hover, .card-interactive:active,
+    .press:active { transform: none; }
   }
 
   /* Titre de section */

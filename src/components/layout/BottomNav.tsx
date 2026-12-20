@@ -54,7 +54,7 @@ export function BottomNav() {
       <Link
         to={entry.to}
         aria-current={active ? "page" : undefined}
-        className={`relative flex flex-col items-center justify-center gap-1 h-full transition-colors ${active ? "text-space" : "text-text-muted"}`}
+        className={`relative flex flex-col items-center justify-center gap-1 h-full transition-colors touch-manipulation [&>span:first-child]:transition-transform [&>span:first-child]:duration-150 active:[&>span:first-child]:scale-[0.88] active:[&>span:first-child]:duration-75 ${active ? "text-space" : "text-text-muted"}`}
       >
         <span className="relative">
           <Icon className="w-[22px] h-[22px]" aria-hidden />
@@ -85,7 +85,7 @@ export function BottomNav() {
             <button
               onClick={create.run}
               aria-label={create.label}
-              className="w-12 h-12 bg-space-fill text-white rounded-2xl flex items-center justify-center shadow-[0_6px_16px_-6px_rgb(var(--space-fill)/0.6)] transition-transform active:scale-95"
+              className="w-12 h-12 bg-space-fill text-white rounded-2xl flex items-center justify-center shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_6px_16px_-6px_rgb(var(--space-fill)/0.6)] touch-manipulation transition-[transform,box-shadow] duration-150 active:duration-75 active:scale-[0.92] active:shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_2px_6px_-3px_rgb(var(--space-fill)/0.6)]"
             >
               <Plus className="w-6 h-6" aria-hidden />
             </button>
@@ -96,7 +96,7 @@ export function BottomNav() {
           <button
             onClick={() => setMoreOpen(true)}
             aria-haspopup="dialog"
-            className={`flex flex-col items-center justify-center gap-1 h-full transition-colors ${moreActive ? "text-space" : "text-text-muted"}`}
+            className={`flex flex-col items-center justify-center gap-1 h-full transition-colors touch-manipulation [&>svg]:transition-transform active:[&>svg]:scale-[0.88] ${moreActive ? "text-space" : "text-text-muted"}`}
           >
             <Menu className="w-[22px] h-[22px]" aria-hidden />
             <span className="text-[11px] font-medium">Plus</span>
@@ -117,7 +117,7 @@ export function BottomNav() {
                   <button
                     onClick={() => go(entry.to)}
                     aria-current={active && pathname === entry.to ? "page" : undefined}
-                    className={`flex-1 min-w-0 flex items-center gap-3 h-12 px-3 rounded-xl text-[15px] font-medium transition-colors ${
+                    className={`press flex-1 min-w-0 flex items-center gap-3 h-12 px-3 rounded-xl text-[15px] font-medium ${
                       active ? "bg-space/10 text-space" : "active:bg-surface-2"
                     }`}
                   >
@@ -134,7 +134,7 @@ export function BottomNav() {
                       key={t.to}
                       onClick={() => go(t.to)}
                       aria-current={pathname === t.to ? "page" : undefined}
-                      className={`shrink-0 h-9 px-3 rounded-full text-[13px] font-medium border transition-colors ${
+                      className={`press shrink-0 h-9 px-3 rounded-full text-[13px] font-medium border ${
                         pathname === t.to ? "border-space/40 text-space bg-space/10" : "border-surface-3 text-text-secondary active:bg-surface-2"
                       }`}
                     >

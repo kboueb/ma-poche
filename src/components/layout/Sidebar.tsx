@@ -39,7 +39,7 @@ function NavItem({ entry, pathname, active, badge }: { entry: NavEntry; pathname
       <Link
         to={entry.to}
         aria-current={active && pathname === entry.to ? "page" : undefined}
-        className={`${entry.tourClass ?? ""} group flex items-center gap-3 h-9 px-3 rounded-lg text-sm font-medium transition-colors ${
+        className={`${entry.tourClass ?? ""} press group flex items-center gap-3 h-9 px-3 rounded-lg text-sm font-medium ${
           active
             ? "bg-space/10 text-space"
             : "text-text-secondary hover:text-text-primary hover:bg-surface-2"
@@ -58,7 +58,7 @@ function NavItem({ entry, pathname, active, badge }: { entry: NavEntry; pathname
                 key={t.to}
                 to={t.to}
                 aria-current={on ? "page" : undefined}
-                className={`h-8 flex items-center px-2 rounded-md text-[13px] transition-colors ${
+                className={`press h-8 flex items-center px-2 rounded-md text-[13px] ${
                   on ? "text-text-primary font-semibold" : "text-text-muted hover:text-text-primary"
                 }`}
               >

@@ -10,7 +10,7 @@ interface IconPickerProps {
 export default function IconPicker({ value, onChange, color }: IconPickerProps) {
   return (
     <div>
-      <label className="block text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
+      <label className="block text-xs font-semibold text-text-secondary mb-2">
         Icône
       </label>
       <div className="grid grid-cols-8 gap-1.5 max-h-40 overflow-y-auto p-1 bg-surface-2 border border-surface-4 rounded-xl">

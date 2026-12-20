@@ -40,7 +40,7 @@ export default function ProjectTasks({ projectId, hourlyRate }: Props) {
 
   return (
     <div>
-      <h4 className="text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2 flex items-center gap-1.5">
+      <h4 className="text-xs font-semibold text-text-secondary mb-2 flex items-center gap-1.5">
         <Timer className="w-3.5 h-3.5" /> Tâches & temps
         {totalMinutes > 0 && (
           <span className="ml-auto font-mono normal-case">

@@ -210,7 +210,7 @@ export default function TransactionForm({ onClose, accounts, categories, initial
       {/* Recent descriptions (Quick-Add) */}
       {recentDescriptions && recentDescriptions.length > 0 && !initialData && (
         <div className="space-y-1.5">
-          <p className="text-[10px] font-medium text-text-muted uppercase tracking-wider">Récemment</p>
+          <p className="text-xs font-medium text-text-muted">Récemment</p>
           <div className="flex flex-wrap gap-1.5">
             {recentDescriptions.map((desc, i) => (
               <button
@@ -230,7 +230,7 @@ export default function TransactionForm({ onClose, accounts, categories, initial
       <div className="space-y-1.5">
         <div className="flex items-center gap-2">
           <Tag className="w-4 h-4 text-text-muted" />
-          <label className="text-xs font-medium text-text-muted uppercase tracking-wider">Tags</label>
+          <label className="text-xs font-medium text-text-muted">Tags</label>
         </div>
         {tags.length > 0 && (
           <div className="flex flex-wrap gap-1.5">

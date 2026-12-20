@@ -168,7 +168,7 @@ export default function BudgetsPage() {
 
       <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5 flex items-center gap-6">
         <div className="flex-1">
-          <p className="text-xs text-text-muted uppercase tracking-wider mb-1">Dépensé ce mois</p>
+          <p className="text-xs text-text-muted mb-1">Dépensé ce mois</p>
           <p className="text-2xl font-bold font-mono">{formatCurrency(totalSpent)} <span className="text-sm text-text-muted font-sans">/ {formatCurrency(totalBudget)}</span></p>
         </div>
         <div className="w-20 h-20">

@@ -74,7 +74,7 @@ export default function AttachmentSection({ transactionId, pendingFiles, onPendi
     <div className="space-y-1.5">
       <div className="flex items-center gap-2">
         <Paperclip className="w-4 h-4 text-text-muted" />
-        <label className="text-xs font-medium text-text-muted uppercase tracking-wider">Justificatifs</label>
+        <label className="text-xs font-medium text-text-muted">Justificatifs</label>
       </div>
 
       {storageError === "missing-table" && (

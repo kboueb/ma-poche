@@ -100,11 +100,20 @@ export default function InvoicesPage() {
     setCIssuerName(iss.name); setCIssuerDetails(iss.details);
   }, [fetch, fetchProjects, fetchAcc, fetchClients, fetchTime, timeLoaded]);
 
-  // Pré-sélection depuis une mission (?project=ID) ou facturation de régie (?regie=AAAA-MM)
+  // Pré-sélection depuis une mission (?project=ID), facturation de régie (?regie=AAAA-MM),
+  // ouverture d'une facture (?invoice=ID) ou création directe (?new=1)
   useEffect(() => {
     const pid = searchParams.get("project");
     const regie = searchParams.get("regie");
-    if (pid && projects.some((p) => p.id === pid)) {
+    const invoiceId = searchParams.get("invoice");
+    const target = invoiceId ? invoices.find((i) => i.id === invoiceId) : null;
+    if (target) {
+      setDetail(target);
+      setSearchParams({}, { replace: true });
+    } else if (searchParams.get("new") === "1") {
+      setCreateOpen(true);
+      setSearchParams({}, { replace: true });
+    } else if (pid && projects.some((p) => p.id === pid)) {
       selectProject(pid);
       setCreateOpen(true);
       setSearchParams({}, { replace: true });
@@ -113,7 +122,7 @@ export default function InvoicesPage() {
       setSearchParams({}, { replace: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams, projects, setSearchParams]);
+  }, [searchParams, projects, invoices, setSearchParams]);
 
   const clientOf = (projectId: string) => {
     const p = projects.find((x) => x.id === projectId);
@@ -328,15 +337,15 @@ export default function InvoicesPage() {
 
       <div className="grid grid-cols-3 gap-4">
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted uppercase tracking-wider mb-1">Brouillons</p>
+          <p className="text-[11px] text-text-muted mb-1">Brouillons</p>
           <p className="text-xl font-bold font-mono">{stats.draft}</p>
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted uppercase tracking-wider mb-1">En attente ({stats.sentCount})</p>
+          <p className="text-[11px] text-text-muted mb-1">En attente ({stats.sentCount})</p>
           <p className="text-xl font-bold font-mono text-amber-400">{formatCurrency(stats.sentTotal)}</p>
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted uppercase tracking-wider mb-1">Encaissé (mois)</p>
+          <p className="text-[11px] text-text-muted mb-1">Encaissé (mois)</p>
           <p className="text-xl font-bold font-mono text-emerald-400">{formatCurrency(stats.paidMonth)}</p>
         </div>
       </div>
@@ -476,7 +485,7 @@ export default function InvoicesPage() {
           )}
 
           <div className="space-y-2">
-            <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Lignes libres</p>
+            <p className="text-xs font-semibold text-text-secondary">Lignes libres</p>
             {freeLines.map((l, i) => (
               <div key={i} className="flex gap-2">
                 <input value={l.label} onChange={(e) => setFreeLines((f) => f.map((x, j) => j === i ? { ...x, label: e.target.value } : x))} placeholder="Libellé" className="flex-1 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-xs outline-none focus:border-brand-500" />
@@ -498,7 +507,7 @@ export default function InvoicesPage() {
 
           {/* Conditions de paiement / échéances */}
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Conditions de paiement</label>
+            <label className="text-xs font-semibold text-text-secondary">Conditions de paiement</label>
             <Input label="Conditions générales" value={cPaymentTerms} onChange={(e) => setCPaymentTerms(e.target.value)} placeholder="Ex: 50% démarrage / 30% MVP / 20% mise en ligne" />
             <p className="text-[10px] text-text-muted mt-1">Échéances en % du TTC — sans échéance, la facture se règle en une fois.</p>
             <div className="space-y-1.5">
@@ -551,12 +560,12 @@ export default function InvoicesPage() {
               </div>
               <div className="grid grid-cols-2 gap-4 text-xs">
                 <div>
-                  <p className="font-bold uppercase tracking-wider text-slate-500 mb-1">Émetteur</p>
+                  <p className="font-medium text-slate-500 mb-1">Émetteur</p>
                   <p className="font-bold">{liveDetail.issuer_name || "—"}</p>
                   {liveDetail.issuer_details && <p className="whitespace-pre-line text-slate-600">{liveDetail.issuer_details}</p>}
                 </div>
                 <div>
-                  <p className="font-bold uppercase tracking-wider text-slate-500 mb-1">Facturé à</p>
+                  <p className="font-medium text-slate-500 mb-1">Facturé à</p>
                   <p className="font-bold">{liveDetail.project ? liveDetail.project.client_name : "—"}</p>
                   {liveDetail.project && <p className="text-slate-600">{liveDetail.project.name}</p>}
                   {liveDetail.client_details && <p className="whitespace-pre-line text-slate-600">{liveDetail.client_details}</p>}
@@ -585,7 +594,7 @@ export default function InvoicesPage() {
               {/* Échéances / paiements partiels */}
               {((liveDetail.payments || []).length > 0 || liveDetail.status === "draft" || liveDetail.status === "sent") && (
                 <div className="mt-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-2">
+                  <p className="text-xs font-semibold text-slate-500 mb-2 flex items-center gap-2">
                     <Calendar className="w-3.5 h-3.5 text-brand-400" /> Échéances de paiement
                   </p>
                   {(liveDetail.payments || []).length > 0 && (

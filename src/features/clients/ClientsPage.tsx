@@ -141,15 +141,15 @@ export default function ClientsPage() {
 
       <div className="grid grid-cols-3 gap-4">
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted uppercase tracking-wider mb-1 flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-brand-400" />Clients</p>
+          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-brand-400" />Clients</p>
           <p className="text-xl font-bold font-mono">{clients.length}</p>
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted uppercase tracking-wider mb-1 flex items-center gap-1.5"><Banknote className="w-3.5 h-3.5 text-emerald-400" />Encours factures</p>
+          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Banknote className="w-3.5 h-3.5 text-emerald-400" />Encours factures</p>
           <p className="text-xl font-bold font-mono text-emerald-400">{formatCurrency(totals.outstanding)}</p>
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted uppercase tracking-wider mb-1 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-rose-400" />Factures en retard</p>
+          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-rose-400" />Factures en retard</p>
           <p className={`text-xl font-bold font-mono ${totals.late > 0 ? "text-rose-400" : ""}`}>{totals.late}</p>
         </div>
       </div>
@@ -227,7 +227,7 @@ export default function ClientsPage() {
           </div>
           <Input label="Email" type="email" value={form.email || ""} onChange={(e) => set("email", e.target.value)} placeholder="Pour les relances" />
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-text-muted uppercase tracking-wider">Adresse</label>
+            <label className="text-xs font-medium text-text-muted">Adresse</label>
             <textarea
               value={form.address || ""}
               onChange={(e) => set("address", e.target.value)}
@@ -290,29 +290,29 @@ export default function ClientsPage() {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div className="bg-surface-2 rounded-xl p-3">
-                <p className="text-[10px] text-text-muted uppercase">Encaissé</p>
+                <p className="text-xs text-text-muted">Encaissé</p>
                 <p className="text-sm font-mono font-bold text-emerald-400">{formatCurrency(detailStats.revenue)}</p>
               </div>
               <div className="bg-surface-2 rounded-xl p-3">
-                <p className="text-[10px] text-text-muted uppercase">Encours</p>
+                <p className="text-xs text-text-muted">Encours</p>
                 <p className="text-sm font-mono font-bold">{formatCurrency(detailStats.outstanding)}</p>
               </div>
               <div className="bg-surface-2 rounded-xl p-3">
-                <p className="text-[10px] text-text-muted uppercase">Délai moyen</p>
+                <p className="text-xs text-text-muted">Délai moyen</p>
                 <p className="text-sm font-mono font-bold">
                   {detailStats.avgPaymentDays != null ? `${detailStats.avgPaymentDays} j` : "—"}
                   {detail.payment_terms_days != null && <span className="text-text-muted font-normal"> / {detail.payment_terms_days} j</span>}
                 </p>
               </div>
               <div className="bg-surface-2 rounded-xl p-3">
-                <p className="text-[10px] text-text-muted uppercase">TJM habituel</p>
+                <p className="text-xs text-text-muted">TJM habituel</p>
                 <p className="text-sm font-mono font-bold">{detail.default_daily_rate != null ? formatCurrency(Number(detail.default_daily_rate)) : "—"}</p>
               </div>
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-text-secondary">Missions</h4>
+                <h4 className="text-xs font-semibold text-text-secondary">Missions</h4>
                 <button onClick={() => navigate(`/missions?client=${detail.id}`)} className="flex items-center gap-1 text-xs text-brand-400 hover:underline">
                   <Plus className="w-3.5 h-3.5" /> Nouvelle mission
                 </button>
@@ -335,7 +335,7 @@ export default function ClientsPage() {
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-text-secondary">Devis</h4>
+                <h4 className="text-xs font-semibold text-text-secondary">Devis</h4>
                 <button onClick={() => navigate(`/devis?client=${detail.id}`)} className="flex items-center gap-1 text-xs text-brand-400 hover:underline">
                   <Plus className="w-3.5 h-3.5" /> Nouveau devis
                 </button>
@@ -359,7 +359,7 @@ export default function ClientsPage() {
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2">Factures</h4>
+              <h4 className="text-xs font-semibold text-text-secondary mb-2">Factures</h4>
               <div className="space-y-1.5">
                 {detailInvoices.length === 0 && <p className="text-xs text-text-muted">Aucune facture.</p>}
                 {detailInvoices.map((i) => (

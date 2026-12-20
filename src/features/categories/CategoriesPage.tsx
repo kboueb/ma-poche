@@ -146,7 +146,7 @@ export default function CategoriesPage() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold">{c.name}</p>
-                  <p className="text-[10px] text-text-muted uppercase tracking-wider">
+                  <p className="text-xs text-text-muted">
                     {c.flow === "income" ? "Revenu" : c.flow === "expense" ? "Dépense" : "Mixte"}
                   </p>
                 </div>

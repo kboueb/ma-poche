@@ -299,7 +299,7 @@ export default function TimePage() {
 
       {/* Entrées de la période */}
       <div className="bg-surface-1 border border-surface-3 rounded-2xl divide-y divide-surface-3 overflow-hidden">
-        <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary px-4 pt-4 pb-2 flex items-center gap-1.5">
+        <p className="text-xs font-semibold text-text-secondary px-4 pt-4 pb-2 flex items-center gap-1.5">
           <Clock className="w-3.5 h-3.5" /> Entrées ({periodEntries.length})
         </p>
         {periodEntries.length === 0 && <p className="text-center text-xs text-text-muted px-4 pb-4">—</p>}

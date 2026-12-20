@@ -12,7 +12,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ label, error, icon, suffix, className, ...props }, ref) => (
     <div className="flex flex-col gap-1.5">
-      {label && <label className="text-xs font-medium text-text-muted uppercase tracking-wider">{label}</label>}
+      {label && <label className="text-xs font-medium text-text-muted">{label}</label>}
       <div className="relative">
         {icon && <div className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted">{icon}</div>}
         <input

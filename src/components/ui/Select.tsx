@@ -13,7 +13,7 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ label, error, options, placeholder, className, ...props }, ref) => (
     <div className="flex flex-col gap-1.5">
-      {label && <label className="text-xs font-medium text-text-muted uppercase tracking-wider">{label}</label>}
+      {label && <label className="text-xs font-medium text-text-muted">{label}</label>}
       <div className="relative">
         <select
           ref={ref}

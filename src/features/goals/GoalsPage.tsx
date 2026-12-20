@@ -261,7 +261,7 @@ export default function GoalsPage() {
       {/* Total progress */}
       {goals.length > 0 && (
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
-          <p className="text-xs text-text-muted uppercase tracking-wider mb-2">Progression globale</p>
+          <p className="text-xs text-text-muted mb-2">Progression globale</p>
           <div className="flex items-center gap-4">
             <div className="flex-1">
               <div className="h-2 bg-surface-3 rounded-full overflow-hidden">

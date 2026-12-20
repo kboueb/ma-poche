@@ -104,7 +104,7 @@ export default function AccountsPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-text-primary">{acc.name}</h3>
-                  <p className="text-[11px] text-text-muted uppercase tracking-wider">{acc.institution || "Banque"}</p>
+                  <p className="text-[11px] text-text-muted">{acc.institution || "Banque"}</p>
                 </div>
               </div>
               <div className="flex items-center gap-1">
@@ -122,7 +122,7 @@ export default function AccountsPage() {
 
             <div className="mt-8 relative z-10">
               <p className="text-2xl font-mono font-bold">{formatCurrency(Number(acc.current_balance || 0))}</p>
-              <p className="text-[10px] text-text-muted mt-1 uppercase tracking-widest">Solde actuel</p>
+              <p className="text-xs text-text-muted mt-1">Solde actuel</p>
             </div>
           </div>
         ))}
@@ -146,7 +146,7 @@ export default function AccountsPage() {
           <Input label="Établissement" value={institution} onChange={(e) => setInstitution(e.target.value)} placeholder="Ex: Société Générale, Orange..." />
           <Input label="Solde initial" type="number" step="1" value={balance} onChange={(e) => setBalance(e.target.value)} />
           <div>
-            <label className="block text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">Couleur</label>
+            <label className="block text-xs font-semibold text-text-secondary mb-2">Couleur</label>
             <div className="flex gap-2">
               {["#10b981", "#3b82f6", "#6366f1", "#f59e0b", "#f43f5e", "#94a3b8"].map((c) => (
                 <button

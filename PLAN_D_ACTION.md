@@ -1,6 +1,6 @@
 # maPoche — Plan d'action
 
-Version actuelle : `1.11.0`. 101 tests (14 fichiers) au 2026-12-20.
+Version actuelle : `1.11.0`. 105 tests (15 fichiers) au 2026-12-20.
 Contexte produit (utilisateur, deux espaces, principes) : voir `PRODUCT.md`.
 
 ---
@@ -12,7 +12,7 @@ Constat : 17 entrées dans la barre latérale, finances perso et activité freel
 | Étape | Contenu | État |
 |-------|---------|------|
 | 1. Navigation | Bascule Perso / Pro ; 6 entrées Perso, 4 Pro ; pages secondaires en onglets (Récurrentes, Rapports, Objectifs, Simulateur, Devis, Temps, Catégories) ; accueil Pro sur `/pro` ; barre mobile par espace. Config unique : `src/lib/navigation.ts` | ✅ À valider sur le web |
-| 2. Accueils | Accueil Perso centré sur soldes + transactions récentes ; accueil Pro centré sur « qui me doit quoi » (factures en retard, échéances à venir) | À faire |
+| 2. Accueils + design | Perso : solde, mois en 3 chiffres, dernières transactions, comptes. Pro : « À encaisser », « Qui me doit quoi » (relance en un clic), « À traiter », semaine et charge. Design : bandeau `SummaryBand` commun, plus de dégradé/halo, libellés en casse normale dans toute l'app (72 libellés en capitales espacées retirés). Calcul `lib/utils/receivables.ts` testé | ✅ À valider sur le web |
 | 3. Pages trop grosses | Découper `ProjectsPage.tsx` (1 052 l.) et `InvoicesPage.tsx` (749 l.) en liste / détail / formulaire, sans changement visible | À faire |
 | 4. Tests des stores | `useTransactionsStore` (création, suppression, récurrentes), puis comptes et missions, Supabase mocké comme pour les factures | À faire |
 | 5. Taux de change | Sortir les taux en dur de `currency.ts` : EUR fixe (parité FCFA), USD/GBP réglables dans les Réglages avec date de mise à jour | À faire |

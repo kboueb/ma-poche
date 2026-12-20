@@ -128,7 +128,7 @@ export default function ReportsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-text-muted uppercase tracking-wider flex items-center gap-1.5"><ArrowUpRight className="w-3.5 h-3.5 text-emerald-400" />Revenus</span>
+            <span className="text-xs text-text-muted flex items-center gap-1.5"><ArrowUpRight className="w-3.5 h-3.5 text-emerald-400" />Revenus</span>
             <Delta value={incomeDelta} />
           </div>
           <p className="text-xl font-bold font-mono text-emerald-400">{formatCurrency(current.income)}</p>
@@ -136,7 +136,7 @@ export default function ReportsPage() {
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-text-muted uppercase tracking-wider flex items-center gap-1.5"><ArrowDownRight className="w-3.5 h-3.5 text-rose-400" />Dépenses</span>
+            <span className="text-xs text-text-muted flex items-center gap-1.5"><ArrowDownRight className="w-3.5 h-3.5 text-rose-400" />Dépenses</span>
             <Delta value={expenseDelta} inverted />
           </div>
           <p className="text-xl font-bold font-mono text-rose-400">{formatCurrency(current.expenses)}</p>
@@ -144,7 +144,7 @@ export default function ReportsPage() {
         </div>
         <div className="bg-surface-1 border border-brand-500/20 rounded-2xl p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-text-muted uppercase tracking-wider flex items-center gap-1.5"><Scale className="w-3.5 h-3.5 text-brand-400" />Épargne</span>
+            <span className="text-xs text-text-muted flex items-center gap-1.5"><Scale className="w-3.5 h-3.5 text-brand-400" />Épargne</span>
             {savingsDelta !== null ? (
               <span className={`text-xs font-mono font-bold ${savingsDelta >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
                 {savingsDelta >= 0 ? "+" : ""}{formatCurrency(savingsDelta)}

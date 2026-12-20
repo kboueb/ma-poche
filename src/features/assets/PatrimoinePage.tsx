@@ -163,15 +163,15 @@ export default function PatrimoinePage() {
       {/* Net worth */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
-          <p className="text-xs text-text-muted uppercase tracking-wider mb-1 flex items-center gap-1.5"><TrendingUp className="w-3.5 h-3.5 text-emerald-400" />Actifs</p>
+          <p className="text-xs text-text-muted mb-1 flex items-center gap-1.5"><TrendingUp className="w-3.5 h-3.5 text-emerald-400" />Actifs</p>
           <p className="text-xl font-bold font-mono text-emerald-400">{formatCurrency(totalAssets)}</p>
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
-          <p className="text-xs text-text-muted uppercase tracking-wider mb-1 flex items-center gap-1.5"><TrendingDown className="w-3.5 h-3.5 text-rose-400" />Passifs</p>
+          <p className="text-xs text-text-muted mb-1 flex items-center gap-1.5"><TrendingDown className="w-3.5 h-3.5 text-rose-400" />Passifs</p>
           <p className="text-xl font-bold font-mono text-rose-400">{formatCurrency(totalLiab)}</p>
         </div>
         <div className="bg-surface-1 border border-brand-500/20 rounded-2xl p-5">
-          <p className="text-xs text-text-muted uppercase tracking-wider mb-1 flex items-center gap-1.5"><Building2 className="w-3.5 h-3.5 text-brand-400" />Net</p>
+          <p className="text-xs text-text-muted mb-1 flex items-center gap-1.5"><Building2 className="w-3.5 h-3.5 text-brand-400" />Net</p>
           <p className={`text-xl font-bold font-mono ${net >= 0 ? "text-emerald-400" : "text-rose-400"}`}>{formatCurrency(net)}</p>
         </div>
       </div>

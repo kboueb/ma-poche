@@ -214,7 +214,7 @@ export default function TransactionsPage() {
         <div className="space-y-6">
           {grouped.map(([date, txs]) => (
             <div key={date}>
-              <p className="text-xs font-semibold text-text-muted uppercase tracking-wider mb-2 px-1">{formatRelative(date)}</p>
+              <p className="text-xs font-semibold text-text-muted mb-2 px-1">{formatRelative(date)}</p>
               <div className="bg-surface-1 border border-surface-3 rounded-2xl divide-y divide-surface-3 overflow-hidden">
                 {txs.map((t) => (
                   <div

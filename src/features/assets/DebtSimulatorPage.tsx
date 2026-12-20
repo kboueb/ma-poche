@@ -72,7 +72,7 @@ export default function DebtSimulatorPage() {
           {/* Contrôles */}
           <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5 flex flex-col sm:flex-row gap-4 sm:items-end">
             <div className="flex-1">
-              <label className="block text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-text-secondary mb-2">
                 Effort mensuel supplémentaire
               </label>
               <div className="flex items-center gap-2">
@@ -112,14 +112,14 @@ export default function DebtSimulatorPage() {
           {/* Résultats */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
-              <p className="text-xs text-text-muted uppercase tracking-wider mb-1 flex items-center gap-1.5"><CalendarCheck className="w-3.5 h-3.5 text-brand-400" />Libéré dans</p>
+              <p className="text-xs text-text-muted mb-1 flex items-center gap-1.5"><CalendarCheck className="w-3.5 h-3.5 text-brand-400" />Libéré dans</p>
               <p className="text-xl font-bold font-mono">{active.months} mois</p>
               <p className="text-[11px] text-text-muted mt-1">
                 soit {endDate.toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}
               </p>
             </div>
             <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
-              <p className="text-xs text-text-muted uppercase tracking-wider mb-1 flex items-center gap-1.5"><TrendingDown className="w-3.5 h-3.5 text-rose-400" />Intérêts totaux</p>
+              <p className="text-xs text-text-muted mb-1 flex items-center gap-1.5"><TrendingDown className="w-3.5 h-3.5 text-rose-400" />Intérêts totaux</p>
               <p className="text-xl font-bold font-mono text-rose-400">{formatCurrency(active.totalInterest)}</p>
               <p className="text-[11px] text-text-muted mt-1">
                 {other.totalInterest > active.totalInterest
@@ -128,7 +128,7 @@ export default function DebtSimulatorPage() {
               </p>
             </div>
             <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
-              <p className="text-xs text-text-muted uppercase tracking-wider mb-1 flex items-center gap-1.5"><PiggyBank className="w-3.5 h-3.5 text-emerald-400" />Coût total</p>
+              <p className="text-xs text-text-muted mb-1 flex items-center gap-1.5"><PiggyBank className="w-3.5 h-3.5 text-emerald-400" />Coût total</p>
               <p className="text-xl font-bold font-mono">{formatCurrency(active.totalPaid)}</p>
               <p className="text-[11px] text-text-muted mt-1">mensualités + effort supplémentaire</p>
             </div>

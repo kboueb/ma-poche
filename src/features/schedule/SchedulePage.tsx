@@ -141,7 +141,7 @@ export default function SchedulePage() {
         <>
           {dueSoon.length > 0 && (
             <div>
-              <p className="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2 px-1 flex items-center gap-1.5">
+              <p className="text-xs font-semibold text-amber-400 mb-2 px-1 flex items-center gap-1.5">
                 <Bell className="w-3.5 h-3.5" /> Sous 3 jours ({dueSoon.length})
               </p>
               <div className="bg-surface-1 border border-amber-500/20 rounded-2xl divide-y divide-surface-3 overflow-hidden">
@@ -152,7 +152,7 @@ export default function SchedulePage() {
 
           {later.length > 0 && (
             <div>
-              <p className="text-xs font-semibold text-text-muted uppercase tracking-wider mb-2 px-1 flex items-center gap-1.5">
+              <p className="text-xs font-semibold text-text-muted mb-2 px-1 flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" /> À venir ({later.length})
               </p>
               <div className="bg-surface-1 border border-surface-3 rounded-2xl divide-y divide-surface-3 overflow-hidden">

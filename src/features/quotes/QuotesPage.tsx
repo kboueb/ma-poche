@@ -216,17 +216,17 @@ export default function QuotesPage() {
 
       <div className="grid grid-cols-3 gap-4">
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted uppercase tracking-wider mb-1 flex items-center gap-1.5"><Send className="w-3.5 h-3.5 text-sky-400" />En attente</p>
+          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Send className="w-3.5 h-3.5 text-sky-400" />En attente</p>
           <p className="text-xl font-bold font-mono">{formatCurrency(stats.pendingAmount)}</p>
           <p className="text-[11px] text-text-muted">{stats.pendingCount} devis envoyé{stats.pendingCount > 1 ? "s" : ""}</p>
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted uppercase tracking-wider mb-1 flex items-center gap-1.5"><Percent className="w-3.5 h-3.5 text-brand-400" />Transformation</p>
+          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Percent className="w-3.5 h-3.5 text-brand-400" />Transformation</p>
           <p className="text-xl font-bold font-mono">{stats.conversion != null ? `${stats.conversion} %` : "—"}</p>
           <p className="text-[11px] text-text-muted">acceptés / décidés</p>
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted uppercase tracking-wider mb-1 flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" />Signé {today.slice(0, 4)}</p>
+          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" />Signé {today.slice(0, 4)}</p>
           <p className="text-xl font-bold font-mono text-emerald-400">{formatCurrency(stats.signedYear)}</p>
           <p className="text-[11px] text-text-muted">HT</p>
         </div>
@@ -293,7 +293,7 @@ export default function QuotesPage() {
           <Input label="Objet" value={cTitle} onChange={(e) => setCTitle(e.target.value)} placeholder="Ex : Audit SI et feuille de route" />
 
           <div>
-            <p className="text-xs font-medium text-text-muted uppercase tracking-wider mb-1.5">Lignes</p>
+            <p className="text-xs font-medium text-text-muted mb-1.5">Lignes</p>
             <div className="space-y-2">
               {lines.map((l, i) => (
                 <div key={i} className="flex flex-wrap sm:flex-nowrap gap-2">
@@ -377,12 +377,12 @@ export default function QuotesPage() {
               </div>
               <div className="grid grid-cols-2 gap-4 text-xs">
                 <div>
-                  <p className="font-bold uppercase tracking-wider text-slate-500 mb-1">Émetteur</p>
+                  <p className="font-medium text-slate-500 mb-1">Émetteur</p>
                   <p className="font-bold">{issuer.name || "—"}</p>
                   {issuer.details && <p className="whitespace-pre-line text-slate-600">{issuer.details}</p>}
                 </div>
                 <div>
-                  <p className="font-bold uppercase tracking-wider text-slate-500 mb-1">Client</p>
+                  <p className="font-medium text-slate-500 mb-1">Client</p>
                   <p className="font-bold">{detailClient?.name || "—"}</p>
                   {detailClient && <p className="whitespace-pre-line text-slate-600">{clientDetailsText(detailClient)}</p>}
                 </div>

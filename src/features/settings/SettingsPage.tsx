@@ -149,12 +149,12 @@ export default function SettingsPage() {
       <section className="space-y-4">
         <div className="flex items-center gap-2 px-1">
           <User className="w-4 h-4 text-brand-400" />
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-text-secondary">Profil</h2>
+          <h2 className="text-sm font-semibold text-text-secondary">Profil</h2>
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="text-xs text-text-muted uppercase font-semibold">Adresse e-mail</p>
+              <p className="text-xs text-text-muted font-semibold">Adresse e-mail</p>
               <p className="text-sm font-medium mt-1">{user?.email}</p>
             </div>
             <Button variant="secondary" size="sm" onClick={() => toast.info("Fonctionnalité à venir")}>Changer d'e-mail</Button>
@@ -167,7 +167,7 @@ export default function SettingsPage() {
         <div className="flex items-center justify-between px-1">
           <div className="flex items-center gap-2">
             <Globe className="w-4 h-4 text-brand-400" />
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-text-secondary">Préférences</h2>
+            <h2 className="text-sm font-semibold text-text-secondary">Préférences</h2>
           </div>
           {saved && <span className="text-xs text-emerald-400 flex items-center gap-1 animate-in fade-in"><CheckCircle2 className="w-3.5 h-3.5"/> Enregistré</span>}
         </div>
@@ -224,7 +224,7 @@ export default function SettingsPage() {
       <section className="space-y-4">
         <div className="flex items-center gap-2 px-1">
           <Briefcase className="w-4 h-4 text-brand-400" />
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-text-secondary">Freelance & rappels</h2>
+          <h2 className="text-sm font-semibold text-text-secondary">Freelance & rappels</h2>
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-6 space-y-6">
           <div className="flex items-center justify-between gap-4">
@@ -352,7 +352,7 @@ export default function SettingsPage() {
       <section className="space-y-4">
         <div className="flex items-center gap-2 px-1">
           <Shield className="w-4 h-4 text-brand-400" />
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-text-secondary">Sécurité & Données</h2>
+          <h2 className="text-sm font-semibold text-text-secondary">Sécurité & Données</h2>
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-6 space-y-6">
           {canLock && (
@@ -421,7 +421,7 @@ export default function SettingsPage() {
       <section className="space-y-4">
         <div className="flex items-center gap-2 px-1">
           <Compass className="w-4 h-4 text-brand-400" />
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-text-secondary">Application</h2>
+          <h2 className="text-sm font-semibold text-text-secondary">Application</h2>
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-6">
           <div className="flex items-center justify-between">

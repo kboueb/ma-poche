@@ -1,9 +1,22 @@
 # maPoche — Plan d'action
 
-## Objectif
-Passer en production stable : snapshots patrimoine, justificatifs, factures, mises à jour automatiques fonctionnelles, et tests de régression.
+Version actuelle : `1.11.0`. 101 tests (14 fichiers) au 2026-12-20.
+Contexte produit (utilisateur, deux espaces, principes) : voir `PRODUCT.md`.
 
-Version actuelle : `1.8.0` (publiée le 2026-10-29) (`package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`).
+---
+
+## Refonte « deux espaces » (en cours, branche `refonte/deux-espaces`)
+
+Constat : 17 entrées dans la barre latérale, finances perso et activité freelance mélangées, plus aucun fil conducteur.
+
+| Étape | Contenu | État |
+|-------|---------|------|
+| 1. Navigation | Bascule Perso / Pro ; 6 entrées Perso, 4 Pro ; pages secondaires en onglets (Récurrentes, Rapports, Objectifs, Simulateur, Devis, Temps, Catégories) ; accueil Pro sur `/pro` ; barre mobile par espace. Config unique : `src/lib/navigation.ts` | ✅ À valider sur le web |
+| 2. Accueils | Accueil Perso centré sur soldes + transactions récentes ; accueil Pro centré sur « qui me doit quoi » (factures en retard, échéances à venir) | À faire |
+| 3. Pages trop grosses | Découper `ProjectsPage.tsx` (1 052 l.) et `InvoicesPage.tsx` (749 l.) en liste / détail / formulaire, sans changement visible | À faire |
+| 4. Tests des stores | `useTransactionsStore` (création, suppression, récurrentes), puis comptes et missions, Supabase mocké comme pour les factures | À faire |
+| 5. Taux de change | Sortir les taux en dur de `currency.ts` : EUR fixe (parité FCFA), USD/GBP réglables dans les Réglages avec date de mise à jour | À faire |
+| 6. Publication | Validation web → fusion dans `main` → `scripts/release.sh` (desktop) | À faire |
 
 ---
 

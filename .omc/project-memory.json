@@ -1,0 +1,253 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1797759790604,
+  "projectRoot": "/Users/kani/Desktop/Projets Perso/mapoche",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "react",
+        "version": "18.3.1",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "18.3.1",
+        "category": "frontend"
+      },
+      {
+        "name": "vite",
+        "version": "5.4.0",
+        "category": "build"
+      },
+      {
+        "name": "vitest",
+        "version": "3.2.7",
+        "category": "testing"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": "npm test",
+    "lintCommand": null,
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "vite",
+      "build": "tsc -b && vite build",
+      "preview": "vite preview",
+      "test": "vitest run",
+      "tauri": "tauri",
+      "tauri:dev": "tauri dev",
+      "tauri:build": "tauri build"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": "feature-based"
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "public",
+      "scripts",
+      "src"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "design": {
+      "path": "design",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1797759790585,
+      "keyFiles": []
+    },
+    "dist": {
+      "path": "dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 7,
+      "lastAccessed": 1797759790586,
+      "keyFiles": [
+        "apple-touch-icon.png",
+        "favicon.ico",
+        "favicon.svg",
+        "icon-192.png",
+        "icon-512.png"
+      ]
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 6,
+      "lastAccessed": 1797759790587,
+      "keyFiles": [
+        "apple-touch-icon.png",
+        "favicon.ico",
+        "favicon.svg",
+        "icon-192.png",
+        "icon-512.png"
+      ]
+    },
+    "scripts": {
+      "path": "scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 1,
+      "lastAccessed": 1797759790590,
+      "keyFiles": [
+        "release.sh"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 3,
+      "lastAccessed": 1797759790591,
+      "keyFiles": [
+        "index.css",
+        "main.tsx",
+        "vite-env.d.ts"
+      ]
+    },
+    "src-tauri": {
+      "path": "src-tauri",
+      "purpose": null,
+      "fileCount": 5,
+      "lastAccessed": 1797759790592,
+      "keyFiles": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "build.rs",
+        "tauri.conf.json"
+      ]
+    },
+    "supabase": {
+      "path": "supabase",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1797759790592,
+      "keyFiles": []
+    },
+    "dist/assets": {
+      "path": "dist/assets",
+      "purpose": "Static assets",
+      "fileCount": 42,
+      "lastAccessed": 1797759790594,
+      "keyFiles": [
+        "AccountsPage-p0tYk2HF.js",
+        "AppIcon-CdcUuEvV.js",
+        "BudgetsPage-BIJK7pGU.js"
+      ]
+    },
+    "src/app": {
+      "path": "src/app",
+      "purpose": "Application code",
+      "fileCount": 3,
+      "lastAccessed": 1797759790594,
+      "keyFiles": [
+        "App.tsx",
+        "LoginPage.tsx",
+        "ResetPasswordPage.tsx"
+      ]
+    },
+    "src/components": {
+      "path": "src/components",
+      "purpose": "UI components",
+      "fileCount": 0,
+      "lastAccessed": 1797759790595,
+      "keyFiles": []
+    },
+    "src/lib": {
+      "path": "src/lib",
+      "purpose": "Library code",
+      "fileCount": 6,
+      "lastAccessed": 1797759790595,
+      "keyFiles": [
+        "charts.ts",
+        "seed.ts",
+        "sentry.ts"
+      ]
+    },
+    "src/types": {
+      "path": "src/types",
+      "purpose": "Type definitions",
+      "fileCount": 1,
+      "lastAccessed": 1797759790596,
+      "keyFiles": [
+        "index.ts"
+      ]
+    },
+    "src-tauri/src": {
+      "path": "src-tauri/src",
+      "purpose": "Source code",
+      "fileCount": 3,
+      "lastAccessed": 1797759790596,
+      "keyFiles": [
+        "lib.rs",
+        "main.rs",
+        "touchid.rs"
+      ]
+    },
+    "supabase/migrations": {
+      "path": "supabase/migrations",
+      "purpose": "Database migrations",
+      "fileCount": 12,
+      "lastAccessed": 1797759790598,
+      "keyFiles": [
+        "add_attachments.sql",
+        "add_clients_quotes.sql",
+        "add_invoice_payments.sql"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "PRODUCT.md",
+      "accessCount": 1,
+      "lastAccessed": 1797759973347,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/navigation.ts",
+      "accessCount": 1,
+      "lastAccessed": 1797760053569,
+      "type": "file"
+    },
+    {
+      "path": "src/stores/useSpaceStore.ts",
+      "accessCount": 1,
+      "lastAccessed": 1797760053921,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/navigation.test.ts",
+      "accessCount": 1,
+      "lastAccessed": 1797760054461,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

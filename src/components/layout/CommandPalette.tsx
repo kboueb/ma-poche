@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, ArrowLeftRight, Repeat, Wallet, PieChart, Building2,
   BarChart3, Target, Tag, Settings, Plus, Search, ArrowUpRight, ArrowDownRight,
-  Briefcase, Timer, ReceiptText, Users, FileSignature,
+  Briefcase, Timer, ReceiptText, Users, FileSignature, CalendarClock, Calculator,
 } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { useUIStore } from "@/stores/useUIStore";
@@ -15,7 +15,8 @@ import { formatCurrency } from "@/lib/utils/currency";
 import { formatDate } from "@/lib/utils/dates";
 
 const NAV_ACTIONS = [
-  { to: "/", label: "Tableau de bord", keywords: "accueil dashboard home", Icon: LayoutDashboard },
+  { to: "/", label: "Accueil perso", keywords: "accueil dashboard home tableau de bord perso", Icon: LayoutDashboard },
+  { to: "/pro", label: "Accueil pro", keywords: "accueil dashboard pro activite pilotage charge", Icon: LayoutDashboard },
   { to: "/transactions", label: "Transactions", keywords: "transaction depenses depenses", Icon: ArrowLeftRight },
   { to: "/missions", label: "Missions", keywords: "mission projet client consultance freelance", Icon: Briefcase },
   { to: "/temps", label: "Temps de travail", keywords: "temps timer horaire heures facturation", Icon: Timer },
@@ -26,6 +27,8 @@ const NAV_ACTIONS = [
   { to: "/accounts", label: "Comptes", keywords: "compte banque", Icon: Wallet },
   { to: "/budgets", label: "Budgets", keywords: "budget limite", Icon: PieChart },
   { to: "/patrimoine", label: "Patrimoine", keywords: "patrimoine actif passif net", Icon: Building2 },
+  { to: "/echeancier", label: "Échéancier", keywords: "echeance prevision tresorerie a venir", Icon: CalendarClock },
+  { to: "/simulateur", label: "Simulateur de dettes", keywords: "dette credit pret remboursement", Icon: Calculator },
   { to: "/rapports", label: "Rapports", keywords: "rapport comparaison mois", Icon: BarChart3 },
   { to: "/objectifs", label: "Objectifs", keywords: "objectif epargne but", Icon: Target },
   { to: "/categories", label: "Catégories", keywords: "categorie", Icon: Tag },

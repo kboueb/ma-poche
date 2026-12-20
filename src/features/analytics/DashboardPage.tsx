@@ -7,7 +7,7 @@ import { useCategoriesStore } from "@/stores/useCategoriesStore";
 import { useSettingsStore } from "@/stores/useSettingsStore";
 import { formatCurrency, convertToBase } from "@/lib/utils/currency";
 import { formatDate, getMonthRange, getLast12Months } from "@/lib/utils/dates";
-import { TrendingUp, TrendingDown, Wallet, ArrowUpRight, ArrowDownRight, Plus, Target, ChevronLeft, ChevronRight, Briefcase } from "lucide-react";
+import { TrendingUp, TrendingDown, Wallet, ArrowUpRight, ArrowDownRight, Plus, Target, ChevronLeft, ChevronRight } from "lucide-react";
 import { ACCOUNT_TYPE_LABELS } from "@/lib/utils/labels";
 import { Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Line, ComposedChart, PieChart, Pie, Cell } from "recharts";
 import { parseISO, isWithinInterval, addMonths, subMonths } from "date-fns";
@@ -19,13 +19,10 @@ import { computeAccountBalance, computeTotalBalance } from "@/lib/utils/accounts
 import { useTaxProvision } from "@/hooks/useTaxProvision";
 import { PageHeader } from "@/components/ui/PageHeader";
 import AppIcon from "@/components/ui/AppIcon";
-import MissionsDashboard from "./MissionsDashboard";
 import { Card } from "@/components/ui/Card";
 import { SkeletonStats } from "@/components/ui/Skeleton";
-import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
-const DASHBOARD_MODE_KEY = "mapoche-dashboard-mode";
 import {
   CHART_SERIES, chartColor, chartGridProps, axisTickSmall, axisLineProps,
   compactTick, tooltipStyle, tooltipLabelStyle, currencyTooltip,
@@ -37,13 +34,6 @@ export default function DashboardPage() {
   const { categories, fetch: fetchCat } = useCategoriesStore();
   const globalCurrency = useSettingsStore((s) => s.currency);
   const [currentDate, setCurrentDate] = useState(new Date());
-  const [mode, setMode] = useState<"finance" | "missions">(() => {
-    try {
-      return (localStorage.getItem(DASHBOARD_MODE_KEY) as "finance" | "missions") || "finance";
-    } catch {
-      return "finance";
-    }
-  });
   const [goals, setGoals] = useState<any[]>([]);
   const navigate = useNavigate();
 
@@ -135,11 +125,6 @@ export default function DashboardPage() {
     });
   }, [transactions, globalCurrency]);
 
-  const switchMode = (m: "finance" | "missions") => {
-    setMode(m);
-    try { localStorage.setItem(DASHBOARD_MODE_KEY, m); } catch { /* ignore */ }
-  };
-
   // Recent transactions
   const recent = transactions.slice(0, 8);
 
@@ -147,25 +132,9 @@ export default function DashboardPage() {
 
   return (
     <div className="p-6 md:p-8 max-w-6xl mx-auto space-y-8">
-      <PageHeader
-        title="Tableau de bord"
-        subtitle={mode === "finance" ? "Vos finances en un coup d'œil" : "Pilotage de ton activité"}
-        actions={
-          <SegmentedControl
-            value={mode}
-            onChange={switchMode}
-            options={[
-              { value: "finance", label: <><Wallet className="w-3.5 h-3.5" /> Perso</> },
-              { value: "missions", label: <><Briefcase className="w-3.5 h-3.5" /> Missions</> },
-            ]}
-          />
-        }
-      />
+      <PageHeader title="Accueil" subtitle="Vos finances en un coup d'œil" />
 
-      {mode === "missions" ? (
-        <MissionsDashboard />
-      ) : (
-        <>
+      <>
           {/* Hero solde */}
           {loading ? (
             <SkeletonStats count={1} />
@@ -410,8 +379,7 @@ export default function DashboardPage() {
           </div>
         </div>
       )}
-        </>
-      )}
+      </>
 
       {/* Modals */}
       <Modal isOpen={txModalOpen} onClose={() => setTxModalOpen(false)} title="Nouvelle transaction">

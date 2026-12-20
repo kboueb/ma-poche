@@ -20,12 +20,14 @@ import { useRefreshOnFocus } from "@/hooks/useRefreshOnFocus";
 import { useDueReminders } from "@/hooks/useDueReminders";
 import { useAppLockWatcher } from "@/hooks/useAppLockWatcher";
 import { useLockStore } from "@/stores/useLockStore";
+import { useSpaceStore } from "@/stores/useSpaceStore";
 import { LockScreen } from "@/components/layout/LockScreen";
 import LoginPage from "./LoginPage";
 import ResetPasswordPage from "./ResetPasswordPage";
 
 // Lazy-loaded pages
 const DashboardPage = lazy(() => import("@/features/analytics/DashboardPage"));
+const ProDashboardPage = lazy(() => import("@/features/analytics/ProDashboardPage"));
 const TransactionsPage = lazy(() => import("@/features/transactions/TransactionsPage"));
 const BudgetsPage = lazy(() => import("@/features/budgets/BudgetsPage"));
 const PatrimoinePage = lazy(() => import("@/features/assets/PatrimoinePage"));
@@ -65,6 +67,7 @@ function AnimatedRoutes() {
       >
         <Routes location={location}>
           <Route path="/" element={<DashboardPage />} />
+          <Route path="/pro" element={<ProDashboardPage />} />
           <Route path="/transactions" element={<TransactionsPage />} />
           <Route path="/budgets" element={<BudgetsPage />} />
           <Route path="/patrimoine" element={<PatrimoinePage />} />
@@ -100,6 +103,11 @@ function AuthenticatedLayout() {
 
   // Raccourcis clavier globaux (⌘K, N, ?)
   useEffect(() => initGlobalShortcuts(), []);
+
+  // Espace courant (Perso / Pro) déduit de la page ouverte
+  const { pathname } = useLocation();
+  const trackSpace = useSpaceStore((s) => s.track);
+  useEffect(() => trackSpace(pathname), [pathname, trackSpace]);
 
   return (
     <div className="min-h-screen flex">

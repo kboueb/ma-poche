@@ -100,14 +100,14 @@ export default function ReportsPage() {
     if (value === null) return <span className="text-xs text-text-muted">—</span>;
     const isPositive = inverted ? value < 0 : value > 0;
     return (
-      <span className={`text-xs font-mono font-bold ${isPositive ? "text-emerald-400" : value === 0 ? "text-text-muted" : "text-rose-400"}`}>
+      <span className={`text-xs font-num font-bold ${isPositive ? "text-emerald-400" : value === 0 ? "text-text-muted" : "text-rose-400"}`}>
         {value > 0 ? "+" : ""}{value.toFixed(1)}%
       </span>
     );
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Rapport mensuel"
         subtitle="Comparaison mois par mois"
@@ -131,7 +131,7 @@ export default function ReportsPage() {
             <span className="text-xs text-text-muted flex items-center gap-1.5"><ArrowUpRight className="w-3.5 h-3.5 text-emerald-400" />Revenus</span>
             <Delta value={incomeDelta} />
           </div>
-          <p className="text-xl font-bold font-mono text-emerald-400">{formatCurrency(current.income)}</p>
+          <p className="text-xl font-bold font-num text-emerald-400">{formatCurrency(current.income)}</p>
           <p className="text-[11px] text-text-muted mt-1">Mois précédent : {formatCurrency(previous.income)}</p>
         </div>
         <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
@@ -139,19 +139,19 @@ export default function ReportsPage() {
             <span className="text-xs text-text-muted flex items-center gap-1.5"><ArrowDownRight className="w-3.5 h-3.5 text-rose-400" />Dépenses</span>
             <Delta value={expenseDelta} inverted />
           </div>
-          <p className="text-xl font-bold font-mono text-rose-400">{formatCurrency(current.expenses)}</p>
+          <p className="text-xl font-bold font-num text-rose-400">{formatCurrency(current.expenses)}</p>
           <p className="text-[11px] text-text-muted mt-1">Mois précédent : {formatCurrency(previous.expenses)}</p>
         </div>
         <div className="bg-surface-1 border border-brand-500/20 rounded-2xl p-5">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs text-text-muted flex items-center gap-1.5"><Scale className="w-3.5 h-3.5 text-brand-400" />Épargne</span>
             {savingsDelta !== null ? (
-              <span className={`text-xs font-mono font-bold ${savingsDelta >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+              <span className={`text-xs font-num font-bold ${savingsDelta >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
                 {savingsDelta >= 0 ? "+" : ""}{formatCurrency(savingsDelta)}
               </span>
             ) : <span className="text-xs text-text-muted">—</span>}
           </div>
-          <p className={`text-xl font-bold font-mono ${current.savings >= 0 ? "text-emerald-400" : "text-rose-400"}`}>{formatCurrency(current.savings)}</p>
+          <p className={`text-xl font-bold font-num ${current.savings >= 0 ? "text-emerald-400" : "text-rose-400"}`}>{formatCurrency(current.savings)}</p>
           <p className="text-[11px] text-text-muted mt-1">Taux d'épargne : {current.savingsRate.toFixed(0)}% (préc. : {previous.savingsRate.toFixed(0)}%)</p>
         </div>
       </div>
@@ -191,7 +191,7 @@ export default function ReportsPage() {
                       <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: chartColor(i) }} />
                       {cat.name}
                     </span>
-                    <span className="text-xs text-text-muted font-mono">
+                    <span className="text-xs text-text-muted font-num">
                       {cat.previous > 0 ? `${((cat.current / cat.previous - 1) * 100).toFixed(0)}%` : "—"}
                     </span>
                   </div>
@@ -205,8 +205,8 @@ export default function ReportsPage() {
                       </div>
                     </div>
                     <div className="text-right shrink-0 w-28">
-                      <p className="text-xs font-mono font-bold">{formatCurrency(cat.current)}</p>
-                      <p className="text-[10px] text-text-muted font-mono">préc. {formatCurrency(cat.previous)}</p>
+                      <p className="text-xs font-num font-bold">{formatCurrency(cat.current)}</p>
+                      <p className="text-[10px] text-text-muted font-num">préc. {formatCurrency(cat.previous)}</p>
                     </div>
                   </div>
                 </div>

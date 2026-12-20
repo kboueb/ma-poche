@@ -1,39 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  LayoutDashboard, ArrowLeftRight, Repeat, Wallet, PieChart, Building2,
-  BarChart3, Target, Tag, Settings, Plus, Search, ArrowUpRight, ArrowDownRight,
-  Briefcase, Timer, ReceiptText, Users, FileSignature, CalendarClock, Calculator,
-} from "lucide-react";
+import { Plus, Search, ArrowUpRight, ArrowDownRight, ReceiptText } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { useUIStore } from "@/stores/useUIStore";
+import { useSpaceStore } from "@/stores/useSpaceStore";
 import TransactionForm from "@/features/transactions/TransactionForm";
 import { useTransactionsStore } from "@/stores/useTransactionsStore";
 import { useAccountsStore } from "@/stores/useAccountsStore";
 import { useCategoriesStore } from "@/stores/useCategoriesStore";
 import { formatCurrency } from "@/lib/utils/currency";
 import { formatDate } from "@/lib/utils/dates";
+import { SPACES, allDestinations } from "@/lib/navigation";
 
-const NAV_ACTIONS = [
-  { to: "/", label: "Accueil perso", keywords: "accueil dashboard home tableau de bord perso", Icon: LayoutDashboard },
-  { to: "/pro", label: "Accueil pro", keywords: "accueil dashboard pro activite pilotage charge", Icon: LayoutDashboard },
-  { to: "/transactions", label: "Transactions", keywords: "transaction depenses depenses", Icon: ArrowLeftRight },
-  { to: "/missions", label: "Missions", keywords: "mission projet client consultance freelance", Icon: Briefcase },
-  { to: "/temps", label: "Temps de travail", keywords: "temps timer horaire heures facturation", Icon: Timer },
-  { to: "/factures", label: "Factures", keywords: "facture billing paiement", Icon: ReceiptText },
-  { to: "/clients", label: "Clients", keywords: "client contact entreprise siret", Icon: Users },
-  { to: "/devis", label: "Devis", keywords: "devis proposition offre chiffrage", Icon: FileSignature },
-  { to: "/recurrentes", label: "Transactions récurrentes", keywords: "recurrent abonnement", Icon: Repeat },
-  { to: "/accounts", label: "Comptes", keywords: "compte banque", Icon: Wallet },
-  { to: "/budgets", label: "Budgets", keywords: "budget limite", Icon: PieChart },
-  { to: "/patrimoine", label: "Patrimoine", keywords: "patrimoine actif passif net", Icon: Building2 },
-  { to: "/echeancier", label: "Échéancier", keywords: "echeance prevision tresorerie a venir", Icon: CalendarClock },
-  { to: "/simulateur", label: "Simulateur de dettes", keywords: "dette credit pret remboursement", Icon: Calculator },
-  { to: "/rapports", label: "Rapports", keywords: "rapport comparaison mois", Icon: BarChart3 },
-  { to: "/objectifs", label: "Objectifs", keywords: "objectif epargne but", Icon: Target },
-  { to: "/categories", label: "Catégories", keywords: "categorie", Icon: Tag },
-  { to: "/settings", label: "Réglages", keywords: "reglage parametre setting export", Icon: Settings },
-];
+/** Recherche sans accents ni casse. */
+const norm = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+const DESTINATIONS = allDestinations();
 
 export default function CommandPalette() {
   const open = useUIStore((s) => s.paletteOpen);
@@ -44,6 +26,7 @@ export default function CommandPalette() {
   const [highlight, setHighlight] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
+  const space = useSpaceStore((s) => s.space);
 
   const { transactions, fetch: fetchTx } = useTransactionsStore();
   const { accounts, fetch: fetchAcc } = useAccountsStore();
@@ -58,7 +41,7 @@ export default function CommandPalette() {
     }
   }, [open, fetchTx, fetchAcc, fetchCat]);
 
-  const q = query.trim().toLowerCase();
+  const q = norm(query.trim());
 
   const results = useMemo(() => {
     type Item =
@@ -68,16 +51,28 @@ export default function CommandPalette() {
 
     const items: Item[] = [];
 
-    items.push({
-      kind: "action", label: "Nouvelle transaction", hint: "Créer",
-      Icon: Plus, run: () => setTxModalOpen(true),
-    });
+    const actions = [
+      { label: "Nouvelle transaction", keywords: "nouvelle transaction depense recette ajouter", Icon: Plus, run: () => setTxModalOpen(true) },
+      { label: "Nouvelle facture", keywords: "nouvelle facture creer facturer", Icon: ReceiptText, run: () => navigate("/factures?new=1") },
+    ];
+    // Sans recherche : l'action de l'espace courant d'abord
+    if (space === "pro") actions.reverse();
+    for (const a of actions) {
+      if (!q || norm(a.label).includes(q) || a.keywords.includes(q)) {
+        items.push({ kind: "action", label: a.label, hint: "Créer", Icon: a.Icon, run: a.run });
+      }
+    }
 
-    for (const nav of NAV_ACTIONS) {
-      if (!q || nav.label.toLowerCase().includes(q) || nav.keywords.includes(q)) {
+    // Pages de l'espace courant d'abord, puis l'autre espace, puis les réglages
+    const rank = (s: string | null) => (s === space ? 0 : s ? 1 : 2);
+    const pages = [...DESTINATIONS].sort((a, b) => rank(a.space) - rank(b.space));
+    for (const d of pages) {
+      if (!q || norm(d.label).includes(q) || d.keywords.includes(q) || (d.parent && norm(d.parent).includes(q))) {
+        const where = d.space ? SPACES[d.space].label : "Réglages";
         items.push({
-          kind: "nav", label: nav.label, hint: "Aller à",
-          Icon: nav.Icon, run: () => navigate(nav.to),
+          kind: "nav", label: d.label,
+          hint: d.parent && d.parent !== where ? `${where} · ${d.parent}` : where,
+          Icon: d.icon, run: () => navigate(d.to),
         });
       }
     }
@@ -85,8 +80,8 @@ export default function CommandPalette() {
     if (q.length >= 2) {
       const matches = transactions
         .filter((t) =>
-          (t.description || "").toLowerCase().includes(q) ||
-          (t.category?.name || "").toLowerCase().includes(q) ||
+          norm(t.description || "").includes(q) ||
+          norm(t.category?.name || "").includes(q) ||
           (t.amount != null && String(t.amount).includes(q))
         )
         .slice(0, 6);
@@ -104,7 +99,7 @@ export default function CommandPalette() {
     }
 
     return items.slice(0, 12);
-  }, [q, transactions, navigate]);
+  }, [q, transactions, navigate, space, setTxModalOpen]);
 
   useEffect(() => setHighlight(0), [q]);
 
@@ -122,7 +117,7 @@ export default function CommandPalette() {
     <>
       <Modal isOpen={open} onClose={close} title="" size="sm">
         <div className="-m-1">
-          <div className="flex items-center gap-2 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2.5 focus-within:border-brand-500 focus-within:ring-1 focus-within:ring-brand-500/30">
+          <div className="flex items-center gap-2 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2.5 focus-within:border-space-fill focus-within:ring-1 focus-within:ring-space-fill/30">
             <Search className="w-4 h-4 text-text-muted shrink-0" />
             <input
               ref={inputRef}
@@ -149,20 +144,21 @@ export default function CommandPalette() {
                 onClick={() => runItem(i)}
                 onMouseEnter={() => setHighlight(i)}
                 className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition-colors ${
-                  i === highlight ? "bg-brand-500/10" : "hover:bg-surface-2"
+                  i === highlight ? "bg-surface-2" : "hover:bg-surface-2"
                 }`}
               >
-                <item.Icon className={`w-4 h-4 shrink-0 ${item.kind === "tx" ? (item as { amount: string }).amount.startsWith("+") ? "text-emerald-400" : "text-rose-400" : "text-brand-400"}`} />
+                <item.Icon
+                  aria-hidden
+                  className={`w-4 h-4 shrink-0 ${
+                    item.kind === "tx" ? (item.amount.startsWith("+") ? "text-emerald-400" : "text-rose-400") : "text-text-muted"
+                  }`}
+                />
                 <span className="flex-1 min-w-0">
                   <span className="block text-sm truncate">{item.label}</span>
-                  <span className="block text-[11px] text-text-muted truncate">{item.hint}</span>
+                  {item.kind !== "action" && <span className="block text-xs text-text-muted truncate">{item.hint}</span>}
                 </span>
-                {item.kind === "tx" && (
-                  <span className="text-xs font-mono font-bold shrink-0">{(item as { amount: string }).amount}</span>
-                )}
-                {item.kind !== "tx" && (
-                  <span className="text-[10px] text-text-muted shrink-0">{item.hint}</span>
-                )}
+                {item.kind === "tx" && <span className="text-sm font-num font-semibold shrink-0">{item.amount}</span>}
+                {item.kind === "action" && <span className="text-xs text-text-muted shrink-0">{item.hint}</span>}
               </button>
             ))}
           </div>

@@ -99,7 +99,7 @@ export default function SchedulePage() {
       {p.flow === "none" ? (
         <p className="text-[11px] text-text-muted shrink-0">—</p>
       ) : (
-        <p className={`text-sm font-mono font-bold shrink-0 ${p.flow === "income" ? "text-emerald-400" : "text-rose-400"}`}>
+        <p className={`text-sm font-num font-bold shrink-0 ${p.flow === "income" ? "text-emerald-400" : "text-rose-400"}`}>
           {p.flow === "income" ? "+" : "−"}{formatCurrency(p.amount)}
         </p>
       )}
@@ -108,7 +108,7 @@ export default function SchedulePage() {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-4xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Échéancier"
         subtitle={`${upcoming.length} paiement${upcoming.length !== 1 ? "s" : ""} prévu${upcoming.length !== 1 ? "s" : ""} · ${formatCurrency(totalUpcoming)} sur 60 jours`}

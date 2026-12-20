@@ -4,8 +4,9 @@ import { formatCompact, formatCurrency } from "./utils/currency";
 
 // Palette catégorielle (camemberts, barres par catégorie)
 export const CHART_COLORS = [
-  "#6366f1", "#10b981", "#f59e0b", "#f43f5e", "#8b5cf6",
-  "#3b82f6", "#06b6d4", "#ec4899", "#94a3b8",
+  // Charte d'abord (émeraude, ambre), puis des teintes bien distinctes ; pas de violet/indigo.
+  "#10b981", "#f59e0b", "#3b82f6", "#f43f5e", "#14b8a6",
+  "#ec4899", "#84cc16", "#06b6d4", "#94a3b8",
 ];
 
 export function chartColor(index: number): string {
@@ -16,8 +17,8 @@ export function chartColor(index: number): string {
 export const CHART_SERIES = {
   income: "#34d399",
   expense: "#fb7185",
-  net: "#6366f1",
-  primary: "#6366f1",
+  net: "#f59e0b",
+  primary: "#10b981",
   secondary: "#94a3b8",
   snowball: "#38bdf8",
   avalanche: "#f43f5e",

@@ -81,7 +81,7 @@ export default function DashboardPage() {
   const isCurrentMonth = isSameMonth(currentDate, new Date());
 
   return (
-    <div className="p-6 md:p-8 max-w-6xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Accueil"
         actions={
@@ -143,7 +143,7 @@ export default function DashboardPage() {
                     <p className="text-sm font-medium truncate">{t.description || t.category?.name || "Sans description"}</p>
                     <p className="text-xs text-text-muted truncate">{formatDate(t.date, "d MMM")} · {t.account?.name}</p>
                   </div>
-                  <p className={`text-sm font-mono font-semibold tabular-nums shrink-0 ${t.flow === "income" ? "text-emerald-400" : "text-text-primary"}`}>
+                  <p className={`text-sm font-num font-semibold tabular-nums shrink-0 ${t.flow === "income" ? "text-emerald-400" : "text-text-primary"}`}>
                     {t.flow === "income" ? "+" : "−"}{formatCurrency(toBase(t))}
                   </p>
                 </li>
@@ -169,7 +169,7 @@ export default function DashboardPage() {
                       <p className="text-sm font-medium truncate">{acc.name}</p>
                       <p className="text-xs text-text-muted truncate">{ACCOUNT_TYPE_LABELS[acc.type] || acc.type}{acc.institution ? ` · ${acc.institution}` : ""}</p>
                     </div>
-                    <p className={`text-sm font-mono font-semibold tabular-nums shrink-0 ${balance < 0 ? "text-rose-400" : ""}`}>
+                    <p className={`text-sm font-num font-semibold tabular-nums shrink-0 ${balance < 0 ? "text-rose-400" : ""}`}>
                       {formatCurrency(convertToBase(balance, acc.currency))}
                     </p>
                   </li>
@@ -220,7 +220,7 @@ export default function DashboardPage() {
                     <div className="mt-2 h-1.5 rounded-full bg-surface-3 overflow-hidden">
                       <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: g.color }} />
                     </div>
-                    <p className="mt-1.5 text-xs text-text-muted font-mono tabular-nums">
+                    <p className="mt-1.5 text-xs text-text-muted font-num tabular-nums">
                       {formatCurrency(Number(g.current_amount))} sur {formatCurrency(Number(g.target_amount))}
                     </p>
                   </Link>

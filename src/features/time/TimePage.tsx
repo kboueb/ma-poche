@@ -177,7 +177,7 @@ export default function TimePage() {
   const elapsedStr = `${pad(Math.floor(activeElapsed / 3600))}:${pad(Math.floor((activeElapsed % 3600) / 60))}:${pad(activeElapsed % 60)}`;
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Temps de travail"
         subtitle={`${formatDuration(totalMinutes)} sur la période · ${formatCurrency(totalAmount)} valorisés`}
@@ -207,7 +207,7 @@ export default function TimePage() {
                 <p className="text-[11px] text-text-muted truncate">{projectName(active.project_id)}</p>
               </div>
             </div>
-            <p className="text-2xl font-mono font-bold tabular-nums">{elapsedStr}</p>
+            <p className="text-2xl font-num font-bold tabular-nums">{elapsedStr}</p>
             <div className="flex gap-2">
               <input
                 value={stopDesc}
@@ -238,7 +238,7 @@ export default function TimePage() {
                 onChange={(e) => setQuickTask(e.target.value)}
                 placeholder="Choisir une tâche..."
               />
-              <Button onClick={handleStart} disabled={!!active}>Start</Button>
+              <Button onClick={handleStart} disabled={!!active}>Démarrer</Button>
             </div>
           )}
           {active && <p className="text-[11px] text-text-muted">Un timer est en cours : le démarrer en stoppera l'actuel.</p>}
@@ -276,7 +276,7 @@ export default function TimePage() {
                   <span className="font-medium truncate flex items-center gap-1.5">
                     <Briefcase className="w-3.5 h-3.5 text-text-muted shrink-0" /> {r.name}
                   </span>
-                  <span className="text-xs font-mono shrink-0 ml-2">
+                  <span className="text-xs font-num shrink-0 ml-2">
                     {formatDuration(r.minutes)}
                     {r.amount != null && <span className="text-emerald-400"> · {formatCurrency(r.amount)}</span>}
                   </span>
@@ -291,7 +291,7 @@ export default function TimePage() {
             ))}
             <div className="flex items-center justify-between pt-3 border-t border-surface-3 text-sm font-bold">
               <span>Total ({formatDuration(totalMinutes - totalBillable)} non facturable)</span>
-              <span className="font-mono">{formatDuration(totalMinutes)} · <span className="text-emerald-400">{formatCurrency(totalAmount)}</span></span>
+              <span className="font-num">{formatDuration(totalMinutes)} · <span className="text-emerald-400">{formatCurrency(totalAmount)}</span></span>
             </div>
           </div>
         )}
@@ -307,7 +307,7 @@ export default function TimePage() {
           const mins = entryMinutes(e.started_at, e.ended_at, e.duration_minutes);
           return (
             <div key={e.id} className="flex items-center gap-3 px-4 py-2.5 text-xs group">
-              <span className="font-mono text-text-muted shrink-0 w-24">
+              <span className="font-num text-text-muted shrink-0 w-24">
                 {format(new Date(e.started_at), "d MMM HH:mm", { locale: fr })}
               </span>
               <span className="flex-1 min-w-0 truncate">
@@ -316,7 +316,7 @@ export default function TimePage() {
                 {!e.billable && <span className="ml-1.5 text-[9px] px-1.5 py-0.5 bg-surface-3 rounded text-text-muted">non facturable</span>}
                 {!e.ended_at && <span className="ml-1.5 text-[9px] px-1.5 py-0.5 bg-brand-500/15 text-brand-400 rounded">en cours</span>}
               </span>
-              <span className="font-mono font-bold shrink-0">{formatDuration(mins)}</span>
+              <span className="font-num font-bold shrink-0">{formatDuration(mins)}</span>
               {e.ended_at && (
                 <button onClick={() => removeEntry(e.id)} className="p-1 text-text-muted hover:text-rose-400 md:opacity-0 md:group-hover:opacity-100 transition-opacity" title="Supprimer">
                   <Trash2 className="w-3.5 h-3.5" />

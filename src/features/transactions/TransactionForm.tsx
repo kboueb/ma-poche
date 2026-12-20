@@ -172,10 +172,10 @@ export default function TransactionForm({ onClose, accounts, categories, initial
             min="0"
             {...register("amount", { valueAsNumber: true })}
             placeholder="0,00"
-            className="bg-transparent text-4xl font-mono font-bold text-center outline-none w-48 placeholder:text-text-muted"
+            className="bg-transparent text-4xl font-num font-bold text-center outline-none w-48 placeholder:text-text-muted"
             autoFocus
           />
-          <span className="text-lg text-text-muted font-mono">{currencySymbol}</span>
+          <span className="text-lg text-text-muted font-num">{currencySymbol}</span>
         </div>
         {errors.amount && <p className="text-xs text-rose-400 mt-1">{errors.amount.message}</p>}
       </div>

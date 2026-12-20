@@ -23,14 +23,14 @@ export default function CategoriesPage() {
   const [editingCat, setEditingCat] = useState<Category | null>(null);
   const [name, setName] = useState("");
   const [icon, setIcon] = useState("package");
-  const [color, setColor] = useState("#6366f1");
+  const [color, setColor] = useState("#10b981");
   const [flow, setFlow] = useState<"income" | "expense" | "both">("expense");
   const [saving, setSaving] = useState(false);
 
   useEffect(() => { fetch(); }, [fetch]);
 
   const resetForm = () => {
-    setName(""); setIcon("package"); setColor("#6366f1"); setFlow("expense");
+    setName(""); setIcon("package"); setColor("#10b981"); setFlow("expense");
   };
 
   const addCategory = async () => {
@@ -114,7 +114,7 @@ export default function CategoriesPage() {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-4xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-4xl mx-auto space-y-6">
       <PageHeader
         title="Catégories"
         subtitle={`${categories.length} catégories configurées`}

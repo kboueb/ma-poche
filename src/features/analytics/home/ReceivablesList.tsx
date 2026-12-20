@@ -52,7 +52,7 @@ export function ReceivablesList({ items, limit = 8 }: { items: Receivable[]; lim
                 </p>
               </div>
               <div className="text-right shrink-0">
-                <p className="text-sm font-mono font-semibold tabular-nums">{formatCurrency(r.amount)}</p>
+                <p className="text-sm font-num font-semibold tabular-nums">{formatCurrency(r.amount)}</p>
                 <p className={`text-xs ${due.late ? "text-rose-400 font-medium" : "text-text-muted"}`}>{due.text}</p>
               </div>
             </Link>

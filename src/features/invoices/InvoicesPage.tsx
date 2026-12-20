@@ -8,6 +8,7 @@ import { formatCurrency } from "@/lib/utils/currency";
 import { formatDate } from "@/lib/utils/dates";
 import { formatDuration, entryMinutes } from "@/lib/utils/time";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { StatRow } from "@/components/ui/StatRow";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SkeletonList } from "@/components/ui/Skeleton";
 import { Button } from "@/components/ui/Button";
@@ -306,7 +307,7 @@ export default function InvoicesPage() {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Factures"
         subtitle={`${invoices.length} facture${invoices.length > 1 ? "s" : ""} · ${formatCurrency(stats.sentTotal)} en attente`}
@@ -335,20 +336,13 @@ export default function InvoicesPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-3 gap-4">
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1">Brouillons</p>
-          <p className="text-xl font-bold font-mono">{stats.draft}</p>
-        </div>
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1">En attente ({stats.sentCount})</p>
-          <p className="text-xl font-bold font-mono text-amber-400">{formatCurrency(stats.sentTotal)}</p>
-        </div>
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1">Encaissé (mois)</p>
-          <p className="text-xl font-bold font-mono text-emerald-400">{formatCurrency(stats.paidMonth)}</p>
-        </div>
-      </div>
+      <StatRow
+        items={[
+          { label: "Brouillons", value: stats.draft },
+          { label: `En attente (${stats.sentCount})`, value: formatCurrency(stats.sentTotal) },
+          { label: "Encaissé ce mois", value: formatCurrency(stats.paidMonth), tone: "text-emerald-400" },
+        ]}
+      />
 
       {loading ? (
         <SkeletonList rows={4} rowClass="h-16 rounded-2xl" />
@@ -368,20 +362,25 @@ export default function InvoicesPage() {
             return (
               <div key={inv.id} onClick={() => setDetail(inv)} className="flex items-center gap-3 px-4 py-3 hover:bg-surface-2 cursor-pointer transition-colors">
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold font-mono">{inv.number}</p>
-                  <p className="text-[11px] text-text-muted truncate">
-                    {inv.project ? `${inv.project.client_name} — ${inv.project.name}` : "Sans mission"} · {formatDate(inv.issue_date, "d MMM yyyy")}
+                  <p className="text-sm font-semibold truncate">{inv.project?.client_name || "Sans client"}</p>
+                  <p className="text-xs text-text-muted truncate">
+                    <span className="font-num">{inv.number}</span>
+                    {inv.project ? ` · ${inv.project.name}` : ""} · {formatDate(inv.issue_date, "d MMM yyyy")}
                   </p>
                 </div>
-                {(inv.payments || []).length > 0 && inv.status === "sent" && (
-                  <span className="text-[11px] font-mono text-text-muted shrink-0">
-                    {(inv.payments || []).filter((p) => p.status === "paid").length}/{(inv.payments || []).length} payées
-                  </span>
-                )}
-                <p className="text-sm font-mono font-bold shrink-0">{formatCurrency(t.ttc)}</p>
-                <Badge variant={inv.status === "paid" ? "success" : inv.status === "sent" ? (overdue ? "danger" : "warning") : inv.status === "cancelled" ? "neutral" : "info"}>
-                  {overdue ? "En retard" : STATUS_LABEL[inv.status]}
-                </Badge>
+                <div className="shrink-0 text-right">
+                  <p className="text-sm font-num font-semibold">{formatCurrency(t.ttc)}</p>
+                  <div className="mt-1 flex items-center justify-end gap-2">
+                    {(inv.payments || []).length > 0 && inv.status === "sent" && (
+                      <span className="text-xs font-num text-text-muted">
+                        {(inv.payments || []).filter((p) => p.status === "paid").length}/{(inv.payments || []).length} payées
+                      </span>
+                    )}
+                    <Badge variant={inv.status === "paid" ? "success" : inv.status === "sent" ? (overdue ? "danger" : "warning") : inv.status === "cancelled" ? "neutral" : "info"}>
+                      {overdue ? "En retard" : STATUS_LABEL[inv.status]}
+                    </Badge>
+                  </div>
+                </div>
               </div>
             );
           })}
@@ -413,9 +412,9 @@ export default function InvoicesPage() {
                 {regieCandidates.map((c) => (
                   <div key={c.project.id} className="flex items-center gap-2 bg-surface-2 rounded-xl px-3 py-2 text-xs">
                     <span className="flex-1 truncate">{c.project.client_name} — {c.project.name}</span>
-                    <span className="font-mono text-text-muted">{formatDuration(c.minutes)}</span>
+                    <span className="font-num text-text-muted">{formatDuration(c.minutes)}</span>
                     {c.line
-                      ? <span className="font-mono font-bold text-emerald-400">{formatCurrency(c.line.quantity * c.line.unit_price)}</span>
+                      ? <span className="font-num font-bold text-emerald-400">{formatCurrency(c.line.quantity * c.line.unit_price)}</span>
                       : <span className="text-amber-400">taux manquant</span>}
                   </div>
                 ))}
@@ -456,10 +455,10 @@ export default function InvoicesPage() {
             <div className="space-y-2 bg-surface-2 rounded-xl p-3">
               <label className="flex items-center gap-2 text-xs cursor-pointer">
                 <input type="checkbox" checked={includeTime} onChange={(e) => setIncludeTime(e.target.checked)} className="w-4 h-4 accent-emerald-500" />
-                Temps non facturé : <b className="font-mono">{formatDuration(unbilledMinutes(cProject))}</b>
+                Temps non facturé : <b className="font-num">{formatDuration(unbilledMinutes(cProject))}</b>
                 {(() => {
                   const line = timeBillingLine(selectedProject, unbilledMinutes(cProject), hoursPerDay);
-                  if (line) return <span className="text-emerald-400 font-mono">→ {formatCurrency(line.quantity * line.unit_price)}</span>;
+                  if (line) return <span className="text-emerald-400 font-num">→ {formatCurrency(line.quantity * line.unit_price)}</span>;
                   return unbilledMinutes(cProject) > 0 ? <span className="text-amber-400">(TJM ou taux horaire non défini)</span> : null;
                 })()}
               </label>
@@ -471,14 +470,14 @@ export default function InvoicesPage() {
                     onChange={(e) => setMilestoneIds((ids) => e.target.checked ? [...ids, m.id] : ids.filter((x) => x !== m.id))}
                     className="w-4 h-4 accent-emerald-500"
                   />
-                  {m.title} : <b className="font-mono">{formatCurrency(Number(m.amount))}</b>
+                  {m.title} : <b className="font-num">{formatCurrency(Number(m.amount))}</b>
                   {m.due_date && <span className="text-text-muted">· prévu le {formatDate(m.due_date, "d MMM")}</span>}
                 </label>
               ))}
               {selectedProject.total_amount != null && (
                 <label className="flex items-center gap-2 text-xs cursor-pointer">
                   <input type="checkbox" checked={includeFixed} onChange={(e) => setIncludeFixed(e.target.checked)} className="w-4 h-4 accent-emerald-500" />
-                  Forfait mission : <b className="font-mono">{formatCurrency(Number(selectedProject.total_amount))}</b>
+                  Forfait mission : <b className="font-num">{formatCurrency(Number(selectedProject.total_amount))}</b>
                 </label>
               )}
             </div>
@@ -499,7 +498,7 @@ export default function InvoicesPage() {
 
           <Input label="Notes / conditions de paiement" value={cNotes} onChange={(e) => setCNotes(e.target.value)} placeholder="Paiement sous 30 jours..." />
 
-          <div className="bg-surface-2 rounded-xl p-3 text-xs space-y-1 font-mono">
+          <div className="bg-surface-2 rounded-xl p-3 text-xs space-y-1 font-num">
             <div className="flex justify-between"><span>Total HT</span><span>{formatCurrency(previewTotals.ht)}</span></div>
             <div className="flex justify-between text-text-muted"><span>TVA ({parseFloat(cVat) || 0} %)</span><span>{formatCurrency(previewTotals.tva)}</span></div>
             <div className="flex justify-between font-bold text-sm"><span>Total TTC</span><span>{formatCurrency(previewTotals.ttc)}</span></div>
@@ -518,7 +517,7 @@ export default function InvoicesPage() {
                     <input value={p.percent} onChange={(e) => setCPayments((f) => f.map((x, j) => j === i ? { ...x, percent: e.target.value } : x))} placeholder="%" type="number" step="0.01" className="w-full bg-surface-2 border border-surface-4 rounded-xl pl-2 pr-6 py-2 text-xs outline-none focus:border-brand-500" />
                     <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-text-muted">%</span>
                   </div>
-                  <span className="w-20 text-right text-[11px] font-mono text-text-secondary">{formatCurrency(previewPayments[i]?.amount_due || 0)}</span>
+                  <span className="w-20 text-right text-[11px] font-num text-text-secondary">{formatCurrency(previewPayments[i]?.amount_due || 0)}</span>
                   <input type="date" value={p.due_date} onChange={(e) => setCPayments((f) => f.map((x, j) => j === i ? { ...x, due_date: e.target.value } : x))} className="w-32 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs outline-none focus:border-brand-500" />
                   <button onClick={() => setCPayments((f) => f.filter((_, j) => j !== i))} className="p-2 text-text-muted hover:text-rose-400" aria-label="Retirer l'échéance"><XCircle className="w-4 h-4" /></button>
                 </div>
@@ -550,7 +549,7 @@ export default function InvoicesPage() {
               <div className="flex items-start justify-between">
                 <div>
                   <p className="text-2xl font-black tracking-tight">FACTURE</p>
-                  <p className="font-mono font-bold text-lg">{liveDetail.number}</p>
+                  <p className="font-num font-bold text-lg">{liveDetail.number}</p>
                 </div>
                 <div className="text-right text-xs">
                   <p><b>Émission :</b> {formatDate(liveDetail.issue_date, "d MMM yyyy")}</p>
@@ -584,9 +583,9 @@ export default function InvoicesPage() {
                   {(liveDetail.items || []).map((it) => (
                     <tr key={it.id} className="border-b border-slate-200">
                       <td className="py-2 pr-2">{it.label}</td>
-                      <td className="py-2 px-2 text-right font-mono">{Number(it.quantity)}</td>
-                      <td className="py-2 px-2 text-right font-mono">{formatCurrency(Number(it.unit_price))}</td>
-                      <td className="py-2 pl-2 text-right font-mono font-bold">{formatCurrency(Number(it.quantity) * Number(it.unit_price))}</td>
+                      <td className="py-2 px-2 text-right font-num">{Number(it.quantity)}</td>
+                      <td className="py-2 px-2 text-right font-num">{formatCurrency(Number(it.unit_price))}</td>
+                      <td className="py-2 pl-2 text-right font-num font-bold">{formatCurrency(Number(it.quantity) * Number(it.unit_price))}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -614,8 +613,8 @@ export default function InvoicesPage() {
                         return (
                           <tr key={p.id} className={`border-b border-slate-200 ${isPaid ? "text-slate-400" : ""}`}>
                             <td className="py-2 pr-2 truncate max-w-[200px]">{p.label}</td>
-                            <td className="py-2 px-2 text-right font-mono">{formatCurrency(p.amount_due)}</td>
-                            <td className="py-2 px-2 text-right font-mono">{p.due_date ? formatDate(p.due_date, "d MMM yyyy") : "—"}</td>
+                            <td className="py-2 px-2 text-right font-num">{formatCurrency(p.amount_due)}</td>
+                            <td className="py-2 px-2 text-right font-num">{p.due_date ? formatDate(p.due_date, "d MMM yyyy") : "—"}</td>
                             <td className="py-2 pl-2 text-right">
                               {isPaid ? (
                                 <span className="text-[10px] font-bold text-emerald-600 inline-flex items-center gap-1">
@@ -644,7 +643,7 @@ export default function InvoicesPage() {
                     const mismatch = Math.abs(sum.due - detailTotals.ttc) >= 0.01;
                     return (
                       <div className="mt-2 pt-2 border-t border-slate-200 flex justify-end">
-                        <div className="w-56 text-xs font-mono space-y-1">
+                        <div className="w-56 text-xs font-num space-y-1">
                           <div className="flex justify-between"><span>Total échéances</span><span>{formatCurrency(sum.due)}</span></div>
                           <div className="flex justify-between"><span>Déjà payé</span><span>{formatCurrency(sum.paid)}</span></div>
                           <div className="flex justify-between font-bold text-sm"><span>Reste à payer</span><span>{formatCurrency(sum.remaining)}</span></div>
@@ -664,7 +663,7 @@ export default function InvoicesPage() {
                 </div>
               )}
               <div className="flex justify-end">
-                <div className="w-56 text-xs space-y-1 font-mono">
+                <div className="w-56 text-xs space-y-1 font-num">
                   <div className="flex justify-between"><span>Total HT</span><span>{formatCurrency(detailTotals.ht)}</span></div>
                   <div className="flex justify-between text-slate-600"><span>TVA ({Number(liveDetail.vat_rate)} %)</span><span>{formatCurrency(detailTotals.tva)}</span></div>
                   <div className="flex justify-between font-black text-base border-t-2 border-slate-900 pt-1"><span>Total TTC</span><span>{formatCurrency(detailTotals.ttc)}</span></div>

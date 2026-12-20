@@ -24,6 +24,11 @@ export default {
           4: themed("--surface-4"),
           5: themed("--surface-5"),
         },
+        /** Couleur de l'espace courant (Perso émeraude / Pro ambre), voir index.css. */
+        space: {
+          DEFAULT: "rgb(var(--space) / <alpha-value>)",
+          fill: "rgb(var(--space-fill) / <alpha-value>)",
+        },
         text: {
           primary: themed("--text-primary"),
           secondary: themed("--text-secondary"),
@@ -33,6 +38,8 @@ export default {
       fontFamily: {
         sans: ['"DM Sans"', "system-ui", "sans-serif"],
         mono: ['"DM Mono"', "monospace"],
+        /** Montants et chiffres : DM Sans en chiffres tabulaires (colonnes alignées, vrai gras). */
+        num: [['"DM Sans"', "system-ui", "sans-serif"], { fontFeatureSettings: '"tnum" 1, "lnum" 1' }],
       },
       borderRadius: {
         xl: "12px", "2xl": "16px", "3xl": "20px",

@@ -10,7 +10,8 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
 import { Select } from "@/components/ui/Select";
-import { Plus, Search, ArrowUpRight, ArrowDownRight, ArrowLeftRight, Trash2, Check, Upload, Edit2, Repeat, Tag, X, Paperclip, Briefcase } from "lucide-react";
+import { Plus, Search, ArrowUpRight, ArrowDownRight, ArrowLeftRight, Trash2, Check, Upload, Repeat, Tag, X, Paperclip, Briefcase } from "lucide-react";
+import AppIcon from "@/components/ui/AppIcon";
 import TransactionForm from "./TransactionForm";
 import TransactionImport from "./TransactionImport";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -40,8 +41,8 @@ const FLOW_ICON: Record<string, React.ReactNode> = {
 
 const FLOW_COLORS: Record<string, string> = {
   income: "bg-emerald-500/10 text-emerald-400",
-  expense: "bg-rose-500/10 text-rose-400",
-  transfer: "bg-brand-500/10 text-brand-400",
+  expense: "bg-surface-2 text-text-secondary",
+  transfer: "bg-surface-2 text-text-secondary",
 };
 
 export default function TransactionsPage() {
@@ -152,7 +153,7 @@ export default function TransactionsPage() {
   const accountOptions = [{ value: "", label: "Tous les comptes" }, ...accounts.map((a) => ({ value: a.id, label: a.name }))];
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Transactions"
         subtitle={`${filtered.length} transaction${filtered.length > 1 ? "s" : ""}`}
@@ -169,9 +170,12 @@ export default function TransactionsPage() {
         <div className="flex-1">
           <Input placeholder="Rechercher..." value={search} onChange={(e) => setSearch(e.target.value)} icon={<Search className="w-4 h-4" />} />
         </div>
-        <Select options={FLOW_OPTIONS} value={flowFilter} onChange={(e) => setFlowFilter(e.target.value)} />
-        <Select options={accountOptions} value={accountFilter} onChange={(e) => setAccountFilter(e.target.value)} />
-        <Select options={RECURRENCE_FILTER} value={recurrenceFilter} onChange={(e) => setRecurrenceFilter(e.target.value)} />
+        {/* Mobile : les trois filtres tiennent sur une ligne */}
+        <div className="grid grid-cols-3 sm:flex gap-2 sm:gap-3 [&_select]:text-[13px] sm:[&_select]:text-sm [&_select]:pr-7 sm:[&_select]:pr-10">
+          <Select aria-label="Type" options={FLOW_OPTIONS} value={flowFilter} onChange={(e) => setFlowFilter(e.target.value)} />
+          <Select aria-label="Compte" options={accountOptions} value={accountFilter} onChange={(e) => setAccountFilter(e.target.value)} />
+          <Select aria-label="Récurrence" options={RECURRENCE_FILTER} value={recurrenceFilter} onChange={(e) => setRecurrenceFilter(e.target.value)} />
+        </div>
       </div>
 
       {/* Tag filter chips */}
@@ -214,21 +218,46 @@ export default function TransactionsPage() {
         <div className="space-y-6">
           {grouped.map(([date, txs]) => (
             <div key={date}>
-              <p className="text-xs font-semibold text-text-muted mb-2 px-1">{formatRelative(date)}</p>
+              <div className="flex items-baseline justify-between mb-2 px-1 text-xs text-text-muted">
+                <p className="font-semibold first-letter:uppercase">{formatRelative(date)}</p>
+                {(() => {
+                  const net = txs.reduce((sum, t) => sum + (t.flow === "income" ? 1 : t.flow === "expense" ? -1 : 0) * convertToBase(Number(t.amount), t.account?.currency), 0);
+                  return net === 0 || txs.length < 2 ? null : <p className="font-num">{net > 0 ? "+" : "−"}{formatCurrency(Math.abs(net))}</p>;
+                })()}
+              </div>
               <div className="bg-surface-1 border border-surface-3 rounded-2xl divide-y divide-surface-3 overflow-hidden">
                 {txs.map((t) => (
                   <div
                     key={t.id}
                     ref={(el) => { if (el) rowRefs.current.set(t.id, el); else rowRefs.current.delete(t.id); }}
-                    className={`flex items-center gap-3 px-4 py-3 hover:bg-surface-2 transition-colors cursor-pointer group ${selected.has(t.id) ? "bg-brand-500/5" : ""} ${highlightId === t.id ? "ring-2 ring-brand-500 bg-brand-500/10 rounded-xl" : ""}`}
+                    className={`flex items-center gap-3 px-4 py-3 hover:bg-surface-2 transition-colors cursor-pointer group ${selected.has(t.id) ? "bg-space/5" : ""} ${highlightId === t.id ? "ring-2 ring-brand-500 bg-brand-500/10 rounded-xl" : ""}`}
                     onClick={(e) => {
-                      if ((e.target as HTMLElement).closest("button.edit-btn")) return;
-                      toggleSelect(t.id);
+                      if ((e.target as HTMLElement).closest("button")) return;
+                      setEditingTx(t);
                     }}
                   >
-                    <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${FLOW_COLORS[t.flow]}`}>
-                      {FLOW_ICON[t.flow]}
-                    </div>
+                    {/* Pastille de catégorie ; un clic la coche pour les actions groupées */}
+                    <button
+                      type="button"
+                      onClick={() => toggleSelect(t.id)}
+                      aria-pressed={selected.has(t.id)}
+                      aria-label={selected.has(t.id) ? "Désélectionner" : "Sélectionner"}
+                      className="relative w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-colors"
+                      style={selected.has(t.id) || t.flow === "transfer" || !t.category ? undefined : { backgroundColor: `${t.category.color}1f`, color: t.category.color }}
+                    >
+                      {selected.has(t.id) ? (
+                        <span className="absolute inset-0 rounded-lg bg-space-fill text-white flex items-center justify-center"><Check className="w-4 h-4" /></span>
+                      ) : t.flow === "transfer" || !t.category ? (
+                        <span className={`absolute inset-0 rounded-lg flex items-center justify-center ${FLOW_COLORS[t.flow]}`}>{FLOW_ICON[t.flow]}</span>
+                      ) : (
+                        <AppIcon icon={t.category.icon} className="w-4 h-4" />
+                      )}
+                      {!selected.has(t.id) && (
+                        <span className="absolute inset-0 rounded-lg bg-surface-1/90 border border-surface-4 opacity-0 group-hover:opacity-100 [@media(hover:none)]:hidden transition-opacity flex items-center justify-center text-text-muted">
+                          <Check className="w-4 h-4" />
+                        </span>
+                      )}
+                    </button>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate flex items-center gap-1.5">
                         {t.description || "—"}
@@ -243,7 +272,7 @@ export default function TransactionsPage() {
                         })()}
                         {(attachmentCounts.get(t.id) || 0) > 0 && (
                           <button
-                            className="edit-btn inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[9px] font-medium bg-surface-3 hover:bg-brand-500/20 hover:text-brand-400 rounded text-text-muted transition-colors shrink-0"
+                            className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[9px] font-medium bg-surface-3 hover:bg-brand-500/20 hover:text-brand-400 rounded text-text-muted transition-colors shrink-0"
                             title="Voir les justificatifs"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -267,20 +296,9 @@ export default function TransactionsPage() {
                         </div>
                       )}
                     </div>
-                    <div className="flex items-center gap-4 shrink-0">
-                      <p className={`text-sm font-mono font-bold ${t.flow === "income" ? "text-emerald-400" : t.flow === "expense" ? "text-rose-400" : "text-brand-400"}`}>
-                        {t.flow === "income" ? "+" : t.flow === "expense" ? "-" : ""}{formatCurrency(convertToBase(Number(t.amount), t.account?.currency))}
-                      </p>
-                      <button 
-                        className="edit-btn p-2 text-text-muted hover:text-brand-400 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setEditingTx(t);
-                        }}
-                      >
-                        <Edit2 className="w-4 h-4" />
-                      </button>
-                    </div>
+                    <p className={`text-sm font-num font-semibold shrink-0 ${t.flow === "income" ? "text-emerald-400" : t.flow === "expense" ? "text-text-primary" : "text-text-muted"}`}>
+                      {t.flow === "income" ? "+" : t.flow === "expense" ? "−" : ""}{formatCurrency(convertToBase(Number(t.amount), t.account?.currency))}
+                    </p>
                   </div>
                 ))}
               </div>

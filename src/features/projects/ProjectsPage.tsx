@@ -17,11 +17,12 @@ import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { StatRow } from "@/components/ui/StatRow";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SkeletonCards } from "@/components/ui/Skeleton";
 import {
   Plus, Briefcase, AlertTriangle, Check, Trash2, Edit2, X,
-  CalendarClock, BadgeCheck, Banknote, Link2, Unlink, Receipt,
+  CalendarClock, Link2, Unlink, Receipt,
   LayoutGrid, SquareKanban, ChevronLeft, ChevronRight, GripVertical, ReceiptText,
   Gauge, BookmarkPlus, ClipboardCheck, Repeat,
 } from "lucide-react";
@@ -53,7 +54,7 @@ function BudgetBar({ status, compact = false }: { status: BudgetStatus; compact?
       <div className={`${compact ? "h-1" : "h-1.5"} bg-surface-3 rounded-full overflow-hidden`}>
         <div className={`h-full rounded-full ${style.bar}`} style={{ width: `${Math.min(status.pct, 100)}%` }} />
       </div>
-      <div className={`flex justify-between text-[10px] mt-1 font-mono ${style.text}`}>
+      <div className={`flex justify-between text-[10px] mt-1 font-num ${style.text}`}>
         <span className="flex items-center gap-1"><Gauge className="w-3 h-3" />{fmtDays(status.spentDays)} / {fmtDays(status.budgetDays)}</span>
         <span>{status.pct} %</span>
       </div>
@@ -302,7 +303,7 @@ export default function ProjectsPage() {
       recurring_monthly: fBilling !== "fixed" && fRecurring,
       start_date: fStart || null,
       deadline: fDeadline || null,
-      color: editingProject?.color || "#6366f1",
+      color: editingProject?.color || "#10b981",
       notes: fNotes || null,
     };
     if (editingProject) {
@@ -377,7 +378,7 @@ export default function ProjectsPage() {
     : [];
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Missions"
         subtitle="Suivi de tes projets de consultance"
@@ -430,27 +431,17 @@ export default function ProjectsPage() {
       )}
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Briefcase className="w-3.5 h-3.5 text-brand-400" />En cours</p>
-          <p className="text-xl font-bold font-mono">{stats.activeCount}</p>
-          {stats.budgetAlerts > 0 && (
-            <p className="text-[11px] text-amber-400 flex items-center gap-1"><Gauge className="w-3 h-3" />{stats.budgetAlerts} budget{stats.budgetAlerts > 1 ? "s" : ""} à surveiller</p>
-          )}
-        </div>
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Banknote className="w-3.5 h-3.5 text-emerald-400" />Reste à encaisser</p>
-          <p className="text-xl font-bold font-mono text-emerald-400">{formatCurrency(stats.outstanding)}</p>
-        </div>
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><CalendarClock className="w-3.5 h-3.5 text-rose-400" />En retard</p>
-          <p className={`text-xl font-bold font-mono ${stats.overdue > 0 ? "text-rose-400" : ""}`}>{stats.overdue}</p>
-        </div>
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><BadgeCheck className="w-3.5 h-3.5 text-amber-400" />Validations en attente</p>
-          <p className="text-xl font-bold font-mono">{stats.pendingValidations}</p>
-        </div>
-      </div>
+      <StatRow
+        items={[
+          {
+            label: "En cours", value: stats.activeCount,
+            sub: stats.budgetAlerts > 0 ? <span className="text-amber-400">{stats.budgetAlerts} budget{stats.budgetAlerts > 1 ? "s" : ""} à surveiller</span> : undefined,
+          },
+          { label: "Reste à encaisser", value: formatCurrency(stats.outstanding) },
+          { label: "En retard", value: stats.overdue, tone: stats.overdue > 0 ? "text-rose-400" : "" },
+          { label: "Validations en attente", value: stats.pendingValidations },
+        ]}
+      />
 
       {/* Liste projets : Grille ou Kanban */}
       {loading ? (
@@ -464,7 +455,7 @@ export default function ProjectsPage() {
           onAction={() => openCreate()}
         />
       ) : view === "board" ? (
-        <div className="flex gap-3 overflow-x-auto pb-4 -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-4">
+        <div className="flex gap-3 overflow-x-auto pb-4 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 md:grid md:grid-cols-4">
           {STATUS_ORDER.filter((s) => !statusFilter || s === statusFilter).map((status) => {
             const colProjects = filtered.filter((p) => p.status === status);
             const colTotal = colProjects.reduce((sum, p) => sum + (expectedRevenue(p, hoursPerDay) ?? 0), 0);
@@ -489,10 +480,10 @@ export default function ProjectsPage() {
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${STATUS_STYLE[status]}`}>
                       {STATUS_LABEL[status]}
                     </span>
-                    <span className="text-[11px] font-mono text-text-muted">{colProjects.length}</span>
+                    <span className="text-[11px] font-num text-text-muted">{colProjects.length}</span>
                   </div>
                   {colTotal > 0 && (
-                    <p className="text-[11px] font-mono text-text-muted mt-1">{formatCurrency(colTotal)}</p>
+                    <p className="text-[11px] font-num text-text-muted mt-1">{formatCurrency(colTotal)}</p>
                   )}
                 </div>
 
@@ -540,7 +531,7 @@ export default function ProjectsPage() {
                           <div className="h-1.5 bg-surface-3 rounded-full overflow-hidden">
                             <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${pct || 0}%` }} />
                           </div>
-                          <div className="flex justify-between text-[10px] mt-1 font-mono">
+                          <div className="flex justify-between text-[10px] mt-1 font-num">
                             <span className="text-emerald-400">{formatCurrency(income)}</span>
                             <span className="text-text-muted">/ {formatCurrency(total)}</span>
                           </div>
@@ -621,8 +612,8 @@ export default function ProjectsPage() {
                       <div className="h-full bg-emerald-500 rounded-full transition-all" style={{ width: `${pct || 0}%` }} />
                     </div>
                     <div className="flex justify-between text-[11px] mt-1">
-                      <span className="font-mono text-emerald-400">{formatCurrency(income)}</span>
-                      <span className="text-text-muted font-mono">/ {formatCurrency(total)}</span>
+                      <span className="font-num text-emerald-400">{formatCurrency(income)}</span>
+                      <span className="text-text-muted font-num">/ {formatCurrency(total)}</span>
                     </div>
                   </div>
                 )}
@@ -826,34 +817,34 @@ export default function ProjectsPage() {
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                     <div>
                       <p className="text-text-muted">Jours</p>
-                      <p className="font-mono font-bold">
+                      <p className="font-num font-bold">
                         {fmtDays(review.spentDays)}{review.plannedDays != null && <span className="text-text-muted font-normal"> / {fmtDays(review.plannedDays)}</span>}
                       </p>
                       {review.daysDelta != null && review.daysDelta !== 0 && (
-                        <p className={`font-mono text-[11px] ${review.daysDelta > 0 ? "text-rose-400" : "text-emerald-400"}`}>
+                        <p className={`font-num text-[11px] ${review.daysDelta > 0 ? "text-rose-400" : "text-emerald-400"}`}>
                           {review.daysDelta > 0 ? "+" : "−"}{fmtDays(Math.abs(review.daysDelta))}
                         </p>
                       )}
                     </div>
                     <div>
                       <p className="text-text-muted">TJM réel</p>
-                      <p className="font-mono font-bold">{review.effectiveRate != null ? formatCurrency(review.effectiveRate) : "—"}</p>
+                      <p className="font-num font-bold">{review.effectiveRate != null ? formatCurrency(review.effectiveRate) : "—"}</p>
                       {review.rateDelta != null && (
-                        <p className={`font-mono text-[11px] ${review.rateDelta < 0 ? "text-rose-400" : "text-emerald-400"}`}>
+                        <p className={`font-num text-[11px] ${review.rateDelta < 0 ? "text-rose-400" : "text-emerald-400"}`}>
                           {review.rateDelta >= 0 ? "+" : "−"}{formatCurrency(Math.abs(review.rateDelta))} vs vendu
                         </p>
                       )}
                     </div>
                     <div>
                       <p className="text-text-muted">Encaissé</p>
-                      <p className="font-mono font-bold text-emerald-400">{formatCurrency(review.income)}</p>
+                      <p className="font-num font-bold text-emerald-400">{formatCurrency(review.income)}</p>
                       {review.expected != null && (
-                        <p className="font-mono text-[11px] text-text-muted">sur {formatCurrency(review.expected)}</p>
+                        <p className="font-num text-[11px] text-text-muted">sur {formatCurrency(review.expected)}</p>
                       )}
                     </div>
                     <div>
                       <p className="text-text-muted">Délai</p>
-                      <p className={`font-mono font-bold ${review.lateDays != null && review.lateDays > 0 ? "text-rose-400" : ""}`}>
+                      <p className={`font-num font-bold ${review.lateDays != null && review.lateDays > 0 ? "text-rose-400" : ""}`}>
                         {review.lateDays == null ? "—" : review.lateDays > 0 ? `+${review.lateDays} j` : "Dans les temps"}
                       </p>
                       {review.finishedOn && <p className="text-[11px] text-text-muted">fini le {formatDate(review.finishedOn, "d MMM")}</p>}
@@ -862,7 +853,7 @@ export default function ProjectsPage() {
                   {review.rateDelta != null && review.rateDelta < 0 && review.soldRate != null && (
                     <p className="text-[11px] text-text-secondary">
                       Pour retrouver ton TJM de {formatCurrency(review.soldRate)}, une mission similaire aurait dû être chiffrée
-                      {" "}<b className="font-mono">{formatCurrency(review.soldRate * review.spentDays)}</b>.
+                      {" "}<b className="font-num">{formatCurrency(review.soldRate * review.spentDays)}</b>.
                     </p>
                   )}
                 </div>
@@ -877,17 +868,17 @@ export default function ProjectsPage() {
                   <div className="grid grid-cols-3 gap-2">
                     <div className="bg-surface-2 rounded-xl p-3">
                       <p className="text-xs text-text-muted">TJM vendu</p>
-                      <p className="text-sm font-mono font-bold">{soldRate != null ? formatCurrency(soldRate) : "—"}</p>
+                      <p className="text-sm font-num font-bold">{soldRate != null ? formatCurrency(soldRate) : "—"}</p>
                     </div>
                     <div className="bg-surface-2 rounded-xl p-3" title="Encaissé ÷ jours passés">
                       <p className="text-xs text-text-muted">TJM réel</p>
-                      <p className={`text-sm font-mono font-bold ${realRate != null && soldRate != null && realRate < soldRate ? "text-amber-400" : "text-emerald-400"}`}>
+                      <p className={`text-sm font-num font-bold ${realRate != null && soldRate != null && realRate < soldRate ? "text-amber-400" : "text-emerald-400"}`}>
                         {realRate != null ? formatCurrency(realRate) : "—"}
                       </p>
                     </div>
                     <div className="bg-surface-2 rounded-xl p-3">
                       <p className="text-xs text-text-muted">Temps passé</p>
-                      <p className="text-sm font-mono font-bold">{fmtDays(minutes / 60 / hoursPerDay)}</p>
+                      <p className="text-sm font-num font-bold">{fmtDays(minutes / 60 / hoursPerDay)}</p>
                     </div>
                   </div>
                   {budget && (
@@ -919,26 +910,26 @@ export default function ProjectsPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <div className="bg-surface-2 rounded-xl p-3">
                     <p className="text-xs text-text-muted">Encaissé</p>
-                    <p className="text-sm font-mono font-bold text-emerald-400">{formatCurrency(income)}</p>
+                    <p className="text-sm font-num font-bold text-emerald-400">{formatCurrency(income)}</p>
                   </div>
                   <div className="bg-surface-2 rounded-xl p-3">
                     <p className="text-xs text-text-muted">Dépensé</p>
-                    <p className="text-sm font-mono font-bold text-rose-400">{formatCurrency(expense)}</p>
+                    <p className="text-sm font-num font-bold text-rose-400">{formatCurrency(expense)}</p>
                   </div>
                   <div className="bg-surface-2 rounded-xl p-3">
                     <p className="text-xs text-text-muted">Marge</p>
-                    <p className={`text-sm font-mono font-bold ${margin >= 0 ? "text-emerald-400" : "text-rose-400"}`}>{formatCurrency(margin)}</p>
+                    <p className={`text-sm font-num font-bold ${margin >= 0 ? "text-emerald-400" : "text-rose-400"}`}>{formatCurrency(margin)}</p>
                   </div>
                   <div className="bg-surface-2 rounded-xl p-3">
                     <p className="text-xs text-text-muted">Reste à recevoir</p>
-                    <p className="text-sm font-mono font-bold">{remaining != null ? formatCurrency(remaining) : "—"}</p>
+                    <p className="text-sm font-num font-bold">{remaining != null ? formatCurrency(remaining) : "—"}</p>
                   </div>
                 </div>
 
                 <div className="mt-2 space-y-1.5">
                   {txs.map((t) => (
                     <div key={t.id} className="flex items-center gap-2 bg-surface-2 rounded-xl px-3 py-2 text-xs">
-                      <span className={`font-mono font-bold ${t.flow === "income" ? "text-emerald-400" : "text-rose-400"}`}>
+                      <span className={`font-num font-bold ${t.flow === "income" ? "text-emerald-400" : "text-rose-400"}`}>
                         {t.flow === "income" ? "+" : "−"}{formatCurrency(Number(t.amount))}
                       </span>
                       <span className="flex-1 truncate text-text-secondary">{t.description || t.category?.name || formatDate(t.date, "d MMM")}</span>
@@ -991,7 +982,7 @@ export default function ProjectsPage() {
                         {KIND_LABEL[m.kind]}
                       </span>
                       <span className={`flex-1 truncate ${m.done ? "line-through text-text-muted" : ""}`}>{m.title}</span>
-                      {m.amount != null && <span className="font-mono text-text-muted shrink-0">{formatCurrency(Number(m.amount))}</span>}
+                      {m.amount != null && <span className="font-num text-text-muted shrink-0">{formatCurrency(Number(m.amount))}</span>}
                       {m.due_date && (
                         <span
                           title={formatDate(m.due_date, "d MMM yyyy")}

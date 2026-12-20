@@ -179,7 +179,7 @@ function TourOverlay({
               left: rect.left - PADDING,
               width: rect.width + PADDING * 2,
               height: rect.height + PADDING * 2,
-              boxShadow: "0 0 0 3px #6366f1, 0 0 0 6px rgba(99,102,241,0.3)",
+              boxShadow: "0 0 0 3px #10b981, 0 0 0 6px rgba(16,185,129,0.3)",
             }}
           />
         </>

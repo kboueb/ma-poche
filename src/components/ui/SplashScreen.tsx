@@ -38,7 +38,7 @@ export function SplashScreen({ onDone }: SplashScreenProps) {
         style={{
           transform: phase === "enter" ? "scale(0.85) translateY(12px)" : "scale(1) translateY(0)",
           opacity: phase === "enter" ? 0 : 1,
-          transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+          transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
         }}
       >
         <Logo size="lg" showTagline />

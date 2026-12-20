@@ -53,7 +53,7 @@ function BudgetGauge({ spent, budget, label, color, alert, onRemove, rolloverAmo
         <div className={`h-full rounded-full transition-all duration-700 ${barColor}`} style={{ width: `${pct}%` }} />
       </div>
       <div className="flex justify-between text-xs">
-        <span className={`font-mono font-bold ${isOverBudget ? "text-rose-400" : "text-text-primary"}`}>
+        <span className={`font-num font-bold ${isOverBudget ? "text-rose-400" : "text-text-primary"}`}>
           {formatCurrency(spent)}
         </span>
         <span className="text-text-muted">/ {formatCurrency(effectiveBudget)}</span>
@@ -138,7 +138,7 @@ export default function BudgetsPage() {
   const expenseCategories = categories.filter((c) => c.flow === "expense" || c.flow === "both");
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Budgets"
         subtitle="Gérez vos limites de dépenses"
@@ -169,7 +169,7 @@ export default function BudgetsPage() {
       <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5 flex items-center gap-6">
         <div className="flex-1">
           <p className="text-xs text-text-muted mb-1">Dépensé ce mois</p>
-          <p className="text-2xl font-bold font-mono">{formatCurrency(totalSpent)} <span className="text-sm text-text-muted font-sans">/ {formatCurrency(totalBudget)}</span></p>
+          <p className="text-2xl font-bold font-num">{formatCurrency(totalSpent)} <span className="text-sm text-text-muted font-sans">/ {formatCurrency(totalBudget)}</span></p>
         </div>
         <div className="w-20 h-20">
           <svg viewBox="0 0 36 36" className="w-full h-full -rotate-90">

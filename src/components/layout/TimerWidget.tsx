@@ -34,7 +34,7 @@ export default function TimerWidget() {
         </span>
         <span className="min-w-0">
           <span className="block text-xs font-bold truncate max-w-[140px]">{active.task?.title || "Timer en cours"}</span>
-          <span className="block text-[11px] font-mono tabular-nums text-brand-400">{str}</span>
+          <span className="block text-[11px] font-num tabular-nums text-brand-400">{str}</span>
         </span>
       </button>
       <button

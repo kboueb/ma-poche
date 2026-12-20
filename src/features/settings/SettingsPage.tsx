@@ -142,7 +142,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-3xl mx-auto space-y-8">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-4xl mx-auto space-y-8">
       <PageHeader title="Réglages" subtitle="Gérez votre compte et vos préférences" />
 
       {/* Profil Section */}
@@ -268,7 +268,7 @@ export default function SettingsPage() {
                   value={provisionRate}
                   onChange={(e) => setProvisionRate(Number(e.target.value) || 0)}
                   aria-label="Taux de provision en pourcentage"
-                  className="w-16 bg-surface-2 border border-surface-3 rounded-lg px-2 py-1.5 text-sm font-mono text-right focus:border-brand-500 outline-none"
+                  className="w-16 bg-surface-2 border border-surface-3 rounded-lg px-2 py-1.5 text-sm font-num text-right focus:border-brand-500 outline-none"
                 />
                 <span className="text-sm text-text-muted">%</span>
               </div>
@@ -298,15 +298,15 @@ export default function SettingsPage() {
                   <div className="grid grid-cols-3 gap-3 rounded-xl bg-surface-2 p-3 text-xs">
                     <div>
                       <p className="text-text-muted">CA encaissé {new Date().getFullYear()}</p>
-                      <p className="font-mono font-bold tabular-nums mt-0.5">{formatCurrency(provision.revenue)}</p>
+                      <p className="font-num font-bold tabular-nums mt-0.5">{formatCurrency(provision.revenue)}</p>
                     </div>
                     <div>
                       <p className="text-text-muted">Déjà payé</p>
-                      <p className="font-mono font-bold tabular-nums mt-0.5">{formatCurrency(provision.paid)}</p>
+                      <p className="font-num font-bold tabular-nums mt-0.5">{formatCurrency(provision.paid)}</p>
                     </div>
                     <div>
                       <p className="text-text-muted">À garder</p>
-                      <p className="font-mono font-bold tabular-nums mt-0.5 text-amber-400">{formatCurrency(provision.outstanding)}</p>
+                      <p className="font-num font-bold tabular-nums mt-0.5 text-amber-400">{formatCurrency(provision.outstanding)}</p>
                     </div>
                   </div>
                 )}
@@ -331,7 +331,7 @@ export default function SettingsPage() {
                   type="number" min={1} max={24} step={0.5}
                   value={hoursPerDay}
                   onChange={(e) => setHoursPerDay(Number(e.target.value) || 7)}
-                  className="w-14 bg-surface-1 border border-surface-3 rounded-lg px-2 py-1 font-mono text-right outline-none focus:border-brand-500"
+                  className="w-14 bg-surface-1 border border-surface-3 rounded-lg px-2 py-1 font-num text-right outline-none focus:border-brand-500"
                 />
               </label>
               <label className="flex items-center justify-between gap-2 rounded-xl bg-surface-2 px-3 py-2 text-xs">
@@ -340,7 +340,7 @@ export default function SettingsPage() {
                   type="number" min={1} max={31} step={1}
                   value={capacityDaysPerMonth}
                   onChange={(e) => setCapacityDaysPerMonth(Number(e.target.value) || 18)}
-                  className="w-14 bg-surface-1 border border-surface-3 rounded-lg px-2 py-1 font-mono text-right outline-none focus:border-brand-500"
+                  className="w-14 bg-surface-1 border border-surface-3 rounded-lg px-2 py-1 font-num text-right outline-none focus:border-brand-500"
                 />
               </label>
             </div>
@@ -429,7 +429,7 @@ export default function SettingsPage() {
               <p className="text-sm font-medium">Version installée</p>
               <p className="text-[11px] text-text-muted">Les mises à jour sont proposées automatiquement au lancement</p>
             </div>
-            <span className="text-xs font-mono font-bold bg-surface-2 border border-surface-3 rounded-lg px-2.5 py-1">v{appVersion}</span>
+            <span className="text-xs font-num font-bold bg-surface-2 border border-surface-3 rounded-lg px-2.5 py-1">v{appVersion}</span>
           </div>
         </div>
       </section>

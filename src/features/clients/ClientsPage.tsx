@@ -9,13 +9,14 @@ import { clientStats, quoteTotals } from "@/lib/utils/missionMetrics";
 import { formatCurrency } from "@/lib/utils/currency";
 import { formatDate } from "@/lib/utils/dates";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { StatRow } from "@/components/ui/StatRow";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SkeletonCards } from "@/components/ui/Skeleton";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
 import {
-  Plus, Users, Search, AlertTriangle, Edit2, Trash2, Mail, Phone, Briefcase, FileSignature, Clock, Banknote,
+  Plus, Users, Search, AlertTriangle, Edit2, Trash2, Mail, Phone, Briefcase, FileSignature,
 } from "lucide-react";
 import { toast } from "sonner";
 import type { Client } from "@/types";
@@ -125,7 +126,7 @@ export default function ClientsPage() {
   const detailStats = detail ? stats.get(detail.id) : null;
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Clients"
         subtitle="Coordonnées, historique et comportement de paiement"
@@ -139,20 +140,13 @@ export default function ClientsPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-3 gap-4">
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-brand-400" />Clients</p>
-          <p className="text-xl font-bold font-mono">{clients.length}</p>
-        </div>
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Banknote className="w-3.5 h-3.5 text-emerald-400" />Encours factures</p>
-          <p className="text-xl font-bold font-mono text-emerald-400">{formatCurrency(totals.outstanding)}</p>
-        </div>
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-rose-400" />Factures en retard</p>
-          <p className={`text-xl font-bold font-mono ${totals.late > 0 ? "text-rose-400" : ""}`}>{totals.late}</p>
-        </div>
-      </div>
+      <StatRow
+        items={[
+          { label: "Clients", value: clients.length },
+          { label: "Encours factures", value: formatCurrency(totals.outstanding) },
+          { label: "Factures en retard", value: totals.late, tone: totals.late > 0 ? "text-rose-400" : "" },
+        ]}
+      />
 
       {clients.length > 0 && (
         <Input
@@ -198,15 +192,15 @@ export default function ClientsPage() {
                 <div className="grid grid-cols-3 gap-2 text-[11px]">
                   <div>
                     <p className="text-text-muted">Encaissé</p>
-                    <p className="font-mono font-bold text-emerald-400">{formatCurrency(s?.revenue || 0)}</p>
+                    <p className="font-num font-bold text-emerald-400">{formatCurrency(s?.revenue || 0)}</p>
                   </div>
                   <div>
                     <p className="text-text-muted">Encours</p>
-                    <p className={`font-mono font-bold ${s?.lateInvoices ? "text-rose-400" : ""}`}>{formatCurrency(s?.outstanding || 0)}</p>
+                    <p className={`font-num font-bold ${s?.lateInvoices ? "text-rose-400" : ""}`}>{formatCurrency(s?.outstanding || 0)}</p>
                   </div>
                   <div>
                     <p className="text-text-muted">Paie en</p>
-                    <p className={`font-mono font-bold ${slowPayer ? "text-amber-400" : ""}`}>
+                    <p className={`font-num font-bold ${slowPayer ? "text-amber-400" : ""}`}>
                       {s?.avgPaymentDays != null ? `${s.avgPaymentDays} j` : "—"}
                     </p>
                   </div>
@@ -291,22 +285,22 @@ export default function ClientsPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div className="bg-surface-2 rounded-xl p-3">
                 <p className="text-xs text-text-muted">Encaissé</p>
-                <p className="text-sm font-mono font-bold text-emerald-400">{formatCurrency(detailStats.revenue)}</p>
+                <p className="text-sm font-num font-bold text-emerald-400">{formatCurrency(detailStats.revenue)}</p>
               </div>
               <div className="bg-surface-2 rounded-xl p-3">
                 <p className="text-xs text-text-muted">Encours</p>
-                <p className="text-sm font-mono font-bold">{formatCurrency(detailStats.outstanding)}</p>
+                <p className="text-sm font-num font-bold">{formatCurrency(detailStats.outstanding)}</p>
               </div>
               <div className="bg-surface-2 rounded-xl p-3">
                 <p className="text-xs text-text-muted">Délai moyen</p>
-                <p className="text-sm font-mono font-bold">
+                <p className="text-sm font-num font-bold">
                   {detailStats.avgPaymentDays != null ? `${detailStats.avgPaymentDays} j` : "—"}
                   {detail.payment_terms_days != null && <span className="text-text-muted font-normal"> / {detail.payment_terms_days} j</span>}
                 </p>
               </div>
               <div className="bg-surface-2 rounded-xl p-3">
                 <p className="text-xs text-text-muted">TJM habituel</p>
-                <p className="text-sm font-mono font-bold">{detail.default_daily_rate != null ? formatCurrency(Number(detail.default_daily_rate)) : "—"}</p>
+                <p className="text-sm font-num font-bold">{detail.default_daily_rate != null ? formatCurrency(Number(detail.default_daily_rate)) : "—"}</p>
               </div>
             </div>
 
@@ -349,9 +343,9 @@ export default function ClientsPage() {
                     className="w-full flex items-center gap-2 bg-surface-2 hover:bg-surface-3 rounded-xl px-3 py-2 text-xs text-left"
                   >
                     <FileSignature className="w-3.5 h-3.5 text-text-muted" />
-                    <span className="font-mono">{q.number}</span>
+                    <span className="font-num">{q.number}</span>
                     <span className="flex-1 truncate text-text-secondary">{q.title}</span>
-                    <span className="font-mono">{formatCurrency(quoteTotals(q.items || [], q.vat_rate).ht)} HT</span>
+                    <span className="font-num">{formatCurrency(quoteTotals(q.items || [], q.vat_rate).ht)} HT</span>
                     <span className="text-text-muted w-16 text-right">{QUOTE_LABEL[q.status]}</span>
                   </button>
                 ))}
@@ -364,7 +358,7 @@ export default function ClientsPage() {
                 {detailInvoices.length === 0 && <p className="text-xs text-text-muted">Aucune facture.</p>}
                 {detailInvoices.map((i) => (
                   <div key={i.id} className="flex items-center gap-2 bg-surface-2 rounded-xl px-3 py-2 text-xs">
-                    <span className="font-mono">{i.number}</span>
+                    <span className="font-num">{i.number}</span>
                     <span className="flex-1 text-text-muted">{formatDate(i.issue_date, "d MMM yyyy")}</span>
                     <span className={i.status === "sent" && i.due_date && i.due_date < today ? "text-rose-400 font-semibold" : "text-text-muted"}>
                       {i.status === "paid" ? "Payée" : i.status === "sent" ? (i.due_date && i.due_date < today ? "En retard" : "Envoyée") : i.status === "draft" ? "Brouillon" : "Annulée"}

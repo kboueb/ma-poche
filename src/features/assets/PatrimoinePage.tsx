@@ -7,11 +7,12 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Plus, Building2, TrendingUp, TrendingDown, Trash2 } from "lucide-react";
+import { Plus, TrendingUp, Trash2 } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts";
 import type { Asset, Liability, PatrimoineSnapshot } from "@/types";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { StatRow } from "@/components/ui/StatRow";
 import AppIcon from "@/components/ui/AppIcon";
 import {
   CHART_SERIES, chartGridProps, axisTickSmall, axisLineProps,
@@ -157,24 +158,17 @@ export default function PatrimoinePage() {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader title="Patrimoine" subtitle="Actifs, passifs et valeur nette" />
 
       {/* Net worth */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
-          <p className="text-xs text-text-muted mb-1 flex items-center gap-1.5"><TrendingUp className="w-3.5 h-3.5 text-emerald-400" />Actifs</p>
-          <p className="text-xl font-bold font-mono text-emerald-400">{formatCurrency(totalAssets)}</p>
-        </div>
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
-          <p className="text-xs text-text-muted mb-1 flex items-center gap-1.5"><TrendingDown className="w-3.5 h-3.5 text-rose-400" />Passifs</p>
-          <p className="text-xl font-bold font-mono text-rose-400">{formatCurrency(totalLiab)}</p>
-        </div>
-        <div className="bg-surface-1 border border-brand-500/20 rounded-2xl p-5">
-          <p className="text-xs text-text-muted mb-1 flex items-center gap-1.5"><Building2 className="w-3.5 h-3.5 text-brand-400" />Net</p>
-          <p className={`text-xl font-bold font-mono ${net >= 0 ? "text-emerald-400" : "text-rose-400"}`}>{formatCurrency(net)}</p>
-        </div>
-      </div>
+      <StatRow
+        items={[
+          { label: "Actifs", value: formatCurrency(totalAssets) },
+          { label: "Passifs", value: formatCurrency(totalLiab) },
+          { label: "Valeur nette", value: formatCurrency(net), tone: net >= 0 ? "text-emerald-400" : "text-rose-400" },
+        ]}
+      />
       
       {/* Evolution Chart */}
       <div className="bg-surface-1 border border-surface-3 rounded-2xl p-6">
@@ -233,7 +227,7 @@ export default function PatrimoinePage() {
               <div key={d.name} className="flex items-center gap-3">
                 <div className="w-3 h-3 rounded-full" style={{ backgroundColor: d.color }} />
                 <span className="text-sm flex-1">{d.name}</span>
-                <span className="text-sm font-mono font-bold">{formatCurrency(d.value)}</span>
+                <span className="text-sm font-num font-bold">{formatCurrency(d.value)}</span>
                 <span className="text-xs text-text-muted w-12 text-right">{totalAssets > 0 ? formatPercent((d.value / totalAssets) * 100) : "0%"}</span>
               </div>
             ))}
@@ -260,8 +254,8 @@ export default function PatrimoinePage() {
               </div>
               <div className="text-right flex items-center gap-4">
                 <div>
-                  <p className="text-sm font-mono font-bold">{formatCurrency(convertToBase(Number(a.current_value), a.currency))}</p>
-                  {pv !== null && <p className={`text-[11px] font-mono ${pv >= 0 ? "text-emerald-400" : "text-rose-400"}`}>{pv >= 0 ? "+" : ""}{pv.toFixed(1)}%</p>}
+                  <p className="text-sm font-num font-bold">{formatCurrency(convertToBase(Number(a.current_value), a.currency))}</p>
+                  {pv !== null && <p className={`text-[11px] font-num ${pv >= 0 ? "text-emerald-400" : "text-rose-400"}`}>{pv >= 0 ? "+" : ""}{pv.toFixed(1)}%</p>}
                 </div>
                 <button onClick={() => removeItem("assets", a.id)} className="p-2 text-text-muted hover:text-rose-400 md:opacity-0 md:group-hover:opacity-100 transition-all">
                   <Trash2 className="w-4 h-4" />
@@ -287,7 +281,7 @@ export default function PatrimoinePage() {
             </div>
             <div className="text-right flex items-center gap-4">
                 <div>
-                <p className="text-sm font-mono font-bold text-rose-400">{formatCurrency(Number(l.remaining_amount))}</p>
+                <p className="text-sm font-num font-bold text-rose-400">{formatCurrency(Number(l.remaining_amount))}</p>
                 <p className="text-[11px] text-text-muted">/{formatCurrency(Number(l.initial_amount || 0))}</p>
               </div>
               <button onClick={() => removeItem("liabilities", l.id)} className="p-2 text-text-muted hover:text-rose-400 md:opacity-0 md:group-hover:opacity-100 transition-all">

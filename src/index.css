@@ -20,6 +20,14 @@
     --accent-emerald: 4 120 87;  /* #047857 */
     --accent-rose: 225 29 72;    /* #e11d48 */
     --accent-amber: 180 83 9;    /* #b45309 */
+    /* Couleur de l'espace courant (posée par data-space sur <html>) :
+       Perso = émeraude de la pièce, Pro = ambre du « ma » du logo. */
+    --space: 4 120 87;           /* #047857 */
+    --space-fill: 5 150 105;     /* #059669 : aplats, pastilles */
+  }
+  :root[data-space="pro"] {
+    --space: 180 83 9;           /* #b45309 */
+    --space-fill: 217 119 6;     /* #d97706 */
   }
 
   /* ====== DARK THEME ====== */
@@ -39,9 +47,15 @@
     --accent-emerald: 52 211 153; /* #34d399 */
     --accent-rose: 251 113 133;   /* #fb7185 */
     --accent-amber: 251 191 36;   /* #fbbf24 */
+    --space: 52 211 153;          /* #34d399 */
+    --space-fill: 16 185 129;     /* #10b981 */
     --glow-brand: 0 8px 32px -8px rgb(16 185 129 / 0.35);
     --card-border: rgb(255 255 255 / 0.07);
     color-scheme: dark;
+  }
+  .dark[data-space="pro"] {
+    --space: 251 191 36;          /* #fbbf24 */
+    --space-fill: 245 158 11;     /* #f59e0b */
   }
 
   :root {
@@ -58,7 +72,7 @@
 
   /* Focus clavier visible partout, y compris sur les boutons faits main */
   :focus-visible {
-    outline: 2px solid rgb(16 185 129 / 0.7);
+    outline: 2px solid rgb(var(--space-fill) / 0.7);
     outline-offset: 2px;
     border-radius: 8px;
   }
@@ -71,7 +85,15 @@
     -moz-osx-font-smoothing: grayscale;
     @apply bg-surface-0 text-text-primary;
   }
-  ::selection { background: rgb(16 185 129 / 0.25); }
+  ::selection { background: rgb(var(--space-fill) / 0.25); }
+
+  /* iOS zoome sur tout champ < 16px au focus : on l'évite sur écran tactile */
+  @media (pointer: coarse) {
+    input, select, textarea { font-size: 16px !important; }
+  }
+
+  /* Boutons et liens : pas de sélection de texte à l'appui long (PWA) */
+  button, a { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
   /* Custom scrollbar */
   ::-webkit-scrollbar { width: 8px; height: 8px; }

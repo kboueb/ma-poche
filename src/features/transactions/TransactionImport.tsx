@@ -225,7 +225,7 @@ export default function TransactionImport({ isOpen, onClose, accounts }: Props) 
                   )}
                 </div>
                 <span className="text-xs text-text-muted">{r.date}</span>
-                <span className={`text-sm font-mono font-bold ${r.flow === "income" ? "text-emerald-400" : "text-rose-400"}`}>
+                <span className={`text-sm font-num font-bold ${r.flow === "income" ? "text-emerald-400" : "text-rose-400"}`}>
                   {formatCurrency(r.amount)}
                 </span>
               </div>

@@ -61,7 +61,7 @@ export default function RecurringTransactionsPage() {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-4xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Transactions récurrentes"
         subtitle={`${parentTransactions.length} règle${parentTransactions.length !== 1 ? "s" : ""} active${parentTransactions.length !== 1 ? "s" : ""} · ${parentTransactions.filter((t) => t.is_active === false).length} en pause`}
@@ -127,7 +127,7 @@ export default function RecurringTransactionsPage() {
                   </div>
 
                   <div className="text-right shrink-0">
-                    <p className={`text-sm font-mono font-bold ${tx.flow === "income" ? "text-emerald-400" : "text-rose-400"}`}>
+                    <p className={`text-sm font-num font-bold ${tx.flow === "income" ? "text-emerald-400" : "text-rose-400"}`}>
                       {tx.flow === "income" ? "+" : "-"}{formatCurrency(Number(tx.amount))}
                     </p>
                   </div>

@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { formatCurrency } from "@/lib/utils/currency";
 import { simulatePayoff, type SimDebt } from "@/lib/utils/debtSimulator";
-import { Landmark, Snowflake, Flame, TrendingDown, CalendarCheck, PiggyBank } from "lucide-react";
+import { Landmark, Snowflake, Flame } from "lucide-react";
 import { Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, ComposedChart, Legend } from "recharts";
 import type { Liability } from "@/types";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { StatRow } from "@/components/ui/StatRow";
 import { EmptyState } from "@/components/ui/EmptyState";
 import {
   CHART_SERIES, chartGridProps, axisTickSmall, axisLineProps,
@@ -55,7 +56,7 @@ export default function DebtSimulatorPage() {
   endDate.setMonth(endDate.getMonth() + active.months);
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Simulateur de désendettement"
         subtitle={`${debts.length} dette${debts.length !== 1 ? "s" : ""} · ${formatCurrency(totalDebt)} au total`}
@@ -82,7 +83,7 @@ export default function DebtSimulatorPage() {
                   step="10"
                   value={extra}
                   onChange={(e) => setExtra(e.target.value)}
-                  className="w-32 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-sm font-mono outline-none focus:border-brand-500"
+                  className="w-32 bg-surface-2 border border-surface-4 rounded-xl px-3 py-2 text-sm font-num outline-none focus:border-brand-500"
                 />
                 <span className="text-xs text-text-muted">/ mois en plus des mensualités</span>
               </div>
@@ -110,29 +111,18 @@ export default function DebtSimulatorPage() {
           </p>
 
           {/* Résultats */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
-              <p className="text-xs text-text-muted mb-1 flex items-center gap-1.5"><CalendarCheck className="w-3.5 h-3.5 text-brand-400" />Libéré dans</p>
-              <p className="text-xl font-bold font-mono">{active.months} mois</p>
-              <p className="text-[11px] text-text-muted mt-1">
-                soit {endDate.toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}
-              </p>
-            </div>
-            <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
-              <p className="text-xs text-text-muted mb-1 flex items-center gap-1.5"><TrendingDown className="w-3.5 h-3.5 text-rose-400" />Intérêts totaux</p>
-              <p className="text-xl font-bold font-mono text-rose-400">{formatCurrency(active.totalInterest)}</p>
-              <p className="text-[11px] text-text-muted mt-1">
-                {other.totalInterest > active.totalInterest
+          <StatRow
+            items={[
+              { label: "Libéré dans", value: `${active.months} mois`, sub: `soit ${endDate.toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}` },
+              {
+                label: "Intérêts totaux", value: formatCurrency(active.totalInterest),
+                sub: other.totalInterest > active.totalInterest
                   ? `économie de ${formatCurrency(other.totalInterest - active.totalInterest)} vs ${strategy === "snowball" ? "avalanche" : "snowball"}`
-                  : "stratégie la moins chère"}
-              </p>
-            </div>
-            <div className="bg-surface-1 border border-surface-3 rounded-2xl p-5">
-              <p className="text-xs text-text-muted mb-1 flex items-center gap-1.5"><PiggyBank className="w-3.5 h-3.5 text-emerald-400" />Coût total</p>
-              <p className="text-xl font-bold font-mono">{formatCurrency(active.totalPaid)}</p>
-              <p className="text-[11px] text-text-muted mt-1">mensualités + effort supplémentaire</p>
-            </div>
-          </div>
+                  : "stratégie la moins chère",
+              },
+              { label: "Coût total", value: formatCurrency(active.totalPaid), sub: "mensualités + effort supplémentaire" },
+            ]}
+          />
 
           {/* Courbe */}
           <div className="bg-surface-1 border border-surface-3 rounded-2xl p-6">
@@ -163,7 +153,7 @@ export default function DebtSimulatorPage() {
               {debts.map((d) => (
                 <div key={d.id} className="flex items-center justify-between text-sm">
                   <span className="truncate">{d.name}</span>
-                  <span className="text-xs text-text-muted font-mono shrink-0 ml-3">
+                  <span className="text-xs text-text-muted font-num shrink-0 ml-3">
                     {formatCurrency(d.balance)} · {d.rate}% · {formatCurrency(d.minPayment)}/mois
                   </span>
                 </div>

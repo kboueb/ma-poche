@@ -51,16 +51,16 @@ export function ForecastCard({ startBalance, upcoming, provision }: ForecastCard
       <div className="grid grid-cols-3 gap-3">
         <div>
           <p className="text-[11px] text-text-muted">Aujourd'hui</p>
-          <p className="text-base sm:text-lg font-bold font-mono tabular-nums mt-0.5">{formatCurrency(startBalance)}</p>
+          <p className="text-base sm:text-lg font-bold font-num tabular-nums mt-0.5">{formatCurrency(startBalance)}</p>
         </div>
         <div>
           <p className="text-[11px] text-text-muted">Point bas</p>
-          <p className={`text-base sm:text-lg font-bold font-mono tabular-nums mt-0.5 ${tone}`}>{formatCurrency(forecast.lowest.balance)}</p>
+          <p className={`text-base sm:text-lg font-bold font-num tabular-nums mt-0.5 ${tone}`}>{formatCurrency(forecast.lowest.balance)}</p>
           <p className="text-[11px] text-text-muted">{formatDate(forecast.lowest.date, "d MMM")}</p>
         </div>
         <div>
           <p className="text-[11px] text-text-muted">Dans {horizon} jours</p>
-          <p className="text-base sm:text-lg font-bold font-mono tabular-nums mt-0.5">{formatCurrency(forecast.end)}</p>
+          <p className="text-base sm:text-lg font-bold font-num tabular-nums mt-0.5">{formatCurrency(forecast.end)}</p>
           <p className="text-[11px] text-text-muted">
             <span className="text-emerald-400">+{formatCurrency(forecast.totalIncome)}</span>{" "}
             <span className="text-rose-400">−{formatCurrency(forecast.totalExpense)}</span>

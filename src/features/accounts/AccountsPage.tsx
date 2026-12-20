@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Plus, Wallet, Landmark, Trash2, Edit2 } from "lucide-react";
+import { Plus, Wallet, Trash2, Edit2 } from "lucide-react";
 import { formatCurrency } from "@/lib/utils/currency";
 import { toast } from "sonner";
 import type { Account } from "@/types";
@@ -82,7 +82,7 @@ export default function AccountsPage() {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-4xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Mes Comptes"
         subtitle={`${accounts.length} compte${accounts.length > 1 ? "s" : ""} actif(s)`}
@@ -92,11 +92,6 @@ export default function AccountsPage() {
       <div className="grid gap-4 sm:grid-cols-2">
         {accounts.map((acc) => (
           <div key={acc.id} className="bg-surface-1 border border-surface-3 rounded-2xl p-5 flex flex-col justify-between group relative overflow-hidden">
-            {/* Background accent */}
-            <div className="absolute top-0 right-0 w-32 h-32 opacity-[0.03] -mr-8 -mt-8 rotate-12">
-              <Landmark className="w-full h-full" />
-            </div>
-
             <div className="flex items-start justify-between relative z-10">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${acc.color}20`, color: acc.color }}>
@@ -121,7 +116,7 @@ export default function AccountsPage() {
             </div>
 
             <div className="mt-8 relative z-10">
-              <p className="text-2xl font-mono font-bold">{formatCurrency(Number(acc.current_balance || 0))}</p>
+              <p className="text-2xl font-num font-bold">{formatCurrency(Number(acc.current_balance || 0))}</p>
               <p className="text-xs text-text-muted mt-1">Solde actuel</p>
             </div>
           </div>

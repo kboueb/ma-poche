@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { BottomNav } from "@/components/layout/BottomNav";
+import { MobileTopBar } from "@/components/layout/MobileTopBar";
 import CommandPalette from "@/components/layout/CommandPalette";
 import ShortcutsHelp from "@/components/layout/ShortcutsHelp";
 import GlobalTransactionModal from "@/components/layout/GlobalTransactionModal";
@@ -107,13 +108,20 @@ function AuthenticatedLayout() {
   // Espace courant (Perso / Pro) déduit de la page ouverte
   const { pathname } = useLocation();
   const trackSpace = useSpaceStore((s) => s.track);
+  const space = useSpaceStore((s) => s.space);
   useEffect(() => trackSpace(pathname), [pathname, trackSpace]);
+  // Couleur de l'espace (Perso émeraude / Pro ambre) pour toute l'interface
+  useEffect(() => {
+    document.documentElement.dataset.space = space;
+    return () => { delete document.documentElement.dataset.space; };
+  }, [space]);
 
   return (
     <div className="min-h-screen flex">
       <GuidedTour />
       <Sidebar />
-      <main className="flex-1 md:ml-64 pb-20 md:pb-0">
+      <main className="flex-1 min-w-0 md:ml-64 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+        <MobileTopBar />
         <Suspense fallback={<PageLoader />}>
           <AnimatedRoutes />
         </Suspense>

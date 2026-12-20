@@ -65,8 +65,8 @@ function GoalStatus({ goal, onContribute, onConvert, onEdit, accountBalance }: {
           />
         </div>
         <div className="flex justify-between text-xs">
-          <span className="font-mono font-bold">{formatCurrency(currentAmount)}</span>
-          <span className="text-text-muted font-mono">{formatCurrency(Number(goal.target_amount))}</span>
+          <span className="font-num font-bold">{formatCurrency(currentAmount)}</span>
+          <span className="text-text-muted font-num">{formatCurrency(Number(goal.target_amount))}</span>
         </div>
         <p className="text-[11px] text-text-muted text-center">{pct.toFixed(0)}% atteint</p>
       </div>
@@ -76,7 +76,7 @@ function GoalStatus({ goal, onContribute, onConvert, onEdit, accountBalance }: {
         {monthlyNeeded !== null && monthlyNeeded > 0 && !isReached ? (
           <div className="bg-brand-500/5 border border-brand-500/10 rounded-xl px-3 py-2 flex-1">
             <p className="text-[11px] text-brand-400 font-medium flex items-center gap-1.5">
-              <Lightbulb className="w-3.5 h-3.5 shrink-0" /> Épargnez <span className="font-mono font-bold">{formatCurrency(monthlyNeeded)}</span>/mois
+              <Lightbulb className="w-3.5 h-3.5 shrink-0" /> Épargnez <span className="font-num font-bold">{formatCurrency(monthlyNeeded)}</span>/mois
             </p>
           </div>
         ) : (
@@ -251,7 +251,7 @@ export default function GoalsPage() {
   const totalCurrent = goals.reduce((s, g) => s + (g.linked_account_id ? getAccountBalance(g.linked_account_id) : Number(g.current_amount)), 0);
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Objectifs"
         subtitle={`${goals.length} objectif${goals.length > 1 ? "s" : ""}`}
@@ -268,7 +268,7 @@ export default function GoalsPage() {
                 <div className="h-full bg-emerald-500 rounded-full transition-all duration-700" style={{ width: `${totalTarget > 0 ? (totalCurrent / totalTarget) * 100 : 0}%` }} />
               </div>
             </div>
-            <p className="text-sm font-mono font-bold text-emerald-400 shrink-0">
+            <p className="text-sm font-num font-bold text-emerald-400 shrink-0">
               {formatCurrency(totalCurrent)} <span className="text-text-muted font-normal">/ {formatCurrency(totalTarget)}</span>
             </p>
           </div>
@@ -337,7 +337,7 @@ export default function GoalsPage() {
         <div className="space-y-4">
           <div className="bg-surface-2 p-4 rounded-2xl flex justify-between items-center">
             <span className="text-sm text-text-muted">Actuellement</span>
-            <span className="font-mono font-bold text-lg">{formatCurrency(Number(selectedGoal?.current_amount || 0))}</span>
+            <span className="font-num font-bold text-lg">{formatCurrency(Number(selectedGoal?.current_amount || 0))}</span>
           </div>
           
           <Input 

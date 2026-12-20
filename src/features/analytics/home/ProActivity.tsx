@@ -42,7 +42,7 @@ export function WeekHours({ projects, entries, hoursPerDay }: Omit<Props, "capac
   return (
     <div>
       <p className="text-sm text-text-muted">
-        <span className="font-mono font-semibold tabular-nums text-text-primary">{formatDuration(total)}</span>
+        <span className="font-num font-semibold tabular-nums text-text-primary">{formatDuration(total)}</span>
         {valued > 0 && <> · {formatCurrency(valued)} facturables</>}
       </p>
       <ul className="mt-4 space-y-3">
@@ -50,7 +50,7 @@ export function WeekHours({ projects, entries, hoursPerDay }: Omit<Props, "capac
           <li key={r.name}>
             <div className="flex justify-between gap-3 text-sm">
               <span className="truncate">{r.name}</span>
-              <span className="shrink-0 font-mono tabular-nums text-text-secondary">{formatDuration(r.minutes)}</span>
+              <span className="shrink-0 font-num tabular-nums text-text-secondary">{formatDuration(r.minutes)}</span>
             </div>
             <div className="mt-1.5 h-1.5 rounded-full bg-surface-3 overflow-hidden">
               <div className="h-full rounded-full bg-brand-500" style={{ width: `${(r.minutes / max) * 100}%` }} />
@@ -76,7 +76,7 @@ export function Workload({ projects, entries, hoursPerDay, capacityDaysPerMonth,
           <li key={m.month}>
             <div className="flex justify-between gap-3 text-sm">
               <span className="capitalize">{formatDate(`${m.month}-01`, "MMMM")}</span>
-              <span className="font-mono tabular-nums text-text-secondary">
+              <span className="font-num tabular-nums text-text-secondary">
                 {String(Math.round(m.days * 10) / 10).replace(".", ",")} j
                 <span className={`ml-2 ${pct > 100 ? "text-rose-400 font-semibold" : "text-text-muted"}`}>{pct} %</span>
               </span>

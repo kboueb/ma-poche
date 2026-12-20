@@ -54,7 +54,7 @@ export default function ProDashboardPage() {
   const { overdue, dueSoon } = receivables;
 
   return (
-    <div className="p-6 md:p-8 max-w-6xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Accueil"
         actions={

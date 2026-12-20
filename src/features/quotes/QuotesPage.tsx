@@ -7,6 +7,7 @@ import { isQuoteExpired, quoteTotals } from "@/lib/utils/missionMetrics";
 import { formatCurrency } from "@/lib/utils/currency";
 import { formatDate } from "@/lib/utils/dates";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { StatRow } from "@/components/ui/StatRow";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SkeletonList } from "@/components/ui/Skeleton";
 import { Button } from "@/components/ui/Button";
@@ -14,7 +15,7 @@ import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import {
-  Plus, FileSignature, Trash2, Printer, Send, Check, XCircle, Copy, AlertTriangle, Briefcase, ReceiptText, Percent,
+  Plus, FileSignature, Trash2, Printer, Send, Check, XCircle, Copy, AlertTriangle, Briefcase, ReceiptText,
 } from "lucide-react";
 import { toast } from "sonner";
 import type { Quote, QuoteStatus } from "@/types";
@@ -188,7 +189,7 @@ export default function QuotesPage() {
     setLines((ls) => ls.map((l, idx) => (idx === i ? { ...l, ...patch } : l)));
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="px-4 pt-1 pb-8 sm:px-6 sm:pt-6 md:p-8 max-w-6xl mx-auto space-y-6">
       <PageHeader
         title="Devis"
         subtitle="Propositions commerciales, acceptées en un clic en mission"
@@ -214,23 +215,13 @@ export default function QuotesPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-3 gap-4">
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Send className="w-3.5 h-3.5 text-sky-400" />En attente</p>
-          <p className="text-xl font-bold font-mono">{formatCurrency(stats.pendingAmount)}</p>
-          <p className="text-[11px] text-text-muted">{stats.pendingCount} devis envoyé{stats.pendingCount > 1 ? "s" : ""}</p>
-        </div>
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Percent className="w-3.5 h-3.5 text-brand-400" />Transformation</p>
-          <p className="text-xl font-bold font-mono">{stats.conversion != null ? `${stats.conversion} %` : "—"}</p>
-          <p className="text-[11px] text-text-muted">acceptés / décidés</p>
-        </div>
-        <div className="bg-surface-1 border border-surface-3 rounded-2xl p-4">
-          <p className="text-[11px] text-text-muted mb-1 flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" />Signé {today.slice(0, 4)}</p>
-          <p className="text-xl font-bold font-mono text-emerald-400">{formatCurrency(stats.signedYear)}</p>
-          <p className="text-[11px] text-text-muted">HT</p>
-        </div>
-      </div>
+      <StatRow
+        items={[
+          { label: "En attente", value: formatCurrency(stats.pendingAmount), sub: `${stats.pendingCount} devis envoyé${stats.pendingCount > 1 ? "s" : ""}` },
+          { label: "Transformation", value: stats.conversion != null ? `${stats.conversion} %` : "—", sub: "acceptés / décidés" },
+          { label: `Signé en ${today.slice(0, 4)}`, value: formatCurrency(stats.signedYear), tone: "text-emerald-400", sub: "HT" },
+        ]}
+      />
 
       {loading && quotes.length === 0 ? (
         <SkeletonList rows={4} />
@@ -258,10 +249,10 @@ export default function QuotesPage() {
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold truncate">{q.title}</p>
                   <p className="text-[11px] text-text-muted truncate">
-                    <span className="font-mono">{q.number}</span> · {client?.name || "Sans client"} · {formatDate(q.issue_date, "d MMM yyyy")}
+                    <span className="font-num">{q.number}</span> · {client?.name || "Sans client"} · {formatDate(q.issue_date, "d MMM yyyy")}
                   </p>
                 </div>
-                <span className="font-mono text-sm font-bold shrink-0">{formatCurrency(t.ht)}</span>
+                <span className="font-num text-sm font-bold shrink-0">{formatCurrency(t.ht)}</span>
                 <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${expired ? "bg-amber-500/10 text-amber-400 border-amber-500/20" : STATUS_STYLE[q.status]}`}>
                   {expired ? "Expiré" : STATUS_LABEL[q.status]}
                 </span>
@@ -307,7 +298,7 @@ export default function QuotesPage() {
                     value={l.qty}
                     onChange={(e) => updateLine(i, { qty: e.target.value })}
                     placeholder="Qté"
-                    className="w-16 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs font-mono outline-none focus:border-brand-500"
+                    className="w-16 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs font-num outline-none focus:border-brand-500"
                   />
                   <select
                     value={l.unit}
@@ -320,7 +311,7 @@ export default function QuotesPage() {
                     value={l.price}
                     onChange={(e) => updateLine(i, { price: e.target.value })}
                     placeholder="P.U. HT"
-                    className="w-24 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs font-mono outline-none focus:border-brand-500"
+                    className="w-24 bg-surface-2 border border-surface-4 rounded-xl px-2 py-2 text-xs font-num outline-none focus:border-brand-500"
                   />
                   <button
                     onClick={() => setLines((ls) => ls.filter((_, idx) => idx !== i))}
@@ -349,7 +340,7 @@ export default function QuotesPage() {
           </div>
           <Input label="Conditions / notes" value={cNotes} onChange={(e) => setCNotes(e.target.value)} placeholder="Périmètre, hypothèses, modalités..." />
 
-          <div className="flex justify-end text-xs font-mono gap-4">
+          <div className="flex justify-end text-xs font-num gap-4">
             <span className="text-text-muted">HT {formatCurrency(preview.ht)}</span>
             <span className="font-bold">TTC {formatCurrency(preview.ttc)}</span>
           </div>
@@ -368,7 +359,7 @@ export default function QuotesPage() {
               <div className="flex items-start justify-between">
                 <div>
                   <p className="text-2xl font-black tracking-tight">DEVIS</p>
-                  <p className="font-mono font-bold text-lg">{detail.number}</p>
+                  <p className="font-num font-bold text-lg">{detail.number}</p>
                 </div>
                 <div className="text-right text-xs">
                   <p><b>Date :</b> {formatDate(detail.issue_date, "d MMM yyyy")}</p>
@@ -408,15 +399,15 @@ export default function QuotesPage() {
                           </button>
                         )}
                       </td>
-                      <td className="py-2 px-2 text-right font-mono whitespace-nowrap">{Number(it.quantity)}{it.unit ? ` ${it.unit}${Number(it.quantity) > 1 && it.unit !== "forfait" ? "s" : ""}` : ""}</td>
-                      <td className="py-2 px-2 text-right font-mono">{formatCurrency(Number(it.unit_price))}</td>
-                      <td className="py-2 pl-2 text-right font-mono font-bold">{formatCurrency(Number(it.quantity) * Number(it.unit_price))}</td>
+                      <td className="py-2 px-2 text-right font-num whitespace-nowrap">{Number(it.quantity)}{it.unit ? ` ${it.unit}${Number(it.quantity) > 1 && it.unit !== "forfait" ? "s" : ""}` : ""}</td>
+                      <td className="py-2 px-2 text-right font-num">{formatCurrency(Number(it.unit_price))}</td>
+                      <td className="py-2 pl-2 text-right font-num font-bold">{formatCurrency(Number(it.quantity) * Number(it.unit_price))}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               <div className="flex justify-end">
-                <div className="w-56 text-xs space-y-1 font-mono">
+                <div className="w-56 text-xs space-y-1 font-num">
                   <div className="flex justify-between"><span>Total HT</span><span>{formatCurrency(detailTotals.ht)}</span></div>
                   <div className="flex justify-between text-slate-600"><span>TVA ({Number(detail.vat_rate)} %)</span><span>{formatCurrency(detailTotals.tva)}</span></div>
                   <div className="flex justify-between font-black text-base border-t-2 border-slate-900 pt-1"><span>Total TTC</span><span>{formatCurrency(detailTotals.ttc)}</span></div>

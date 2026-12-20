@@ -58,7 +58,7 @@ function IllustrationGoals() {
       <circle cx="200" cy="50" r="3" fill="#10b981" opacity="0.7">
         <animate attributeName="opacity" values="0.2;0.9;0.2" dur="1.8s" repeatCount="indefinite" />
       </circle>
-      <circle cx="220" cy="160" r="5" fill="#6366f1" opacity="0.6">
+      <circle cx="220" cy="160" r="5" fill="#f59e0b" opacity="0.6">
         <animate attributeName="opacity" values="0.6;0.1;0.6" dur="2.2s" repeatCount="indefinite" />
       </circle>
       {/* Goal tag */}
@@ -74,7 +74,7 @@ function IllustrationPatrimoine() {
       {/* Background */}
       <rect x="20" y="20" width="240" height="180" rx="20" fill="#ede9fe" />
       {/* House */}
-      <polygon points="140,45 90,90 190,90" fill="#8b5cf6" />
+      <polygon points="140,45 90,90 190,90" fill="#059669" />
       <rect x="100" y="90" width="80" height="60" rx="4" fill="#7c3aed" />
       <rect x="125" y="115" width="30" height="35" rx="4" fill="#ddd6fe" />
       {/* Windows */}
@@ -82,7 +82,7 @@ function IllustrationPatrimoine() {
       <rect x="154" y="100" width="18" height="14" rx="3" fill="#ddd6fe" />
       {/* Pie chart (portfolio) */}
       <circle cx="210" cy="65" r="30" fill="none" stroke="#e9d5ff" strokeWidth="14" />
-      <circle cx="210" cy="65" r="30" fill="none" stroke="#8b5cf6" strokeWidth="14"
+      <circle cx="210" cy="65" r="30" fill="none" stroke="#059669" strokeWidth="14"
         strokeDasharray="60 95" strokeDashoffset="24" />
       <circle cx="210" cy="65" r="30" fill="none" stroke="#10b981" strokeWidth="14"
         strokeDasharray="25 130" strokeDashoffset="-36" />
@@ -102,7 +102,7 @@ const SLIDES = [
   {
     Icon: Wallet,
     title: "Prenez le contrôle\nde votre argent",
-    subtitle: "Suivez vos revenus, dépenses et épargne en temps réel. Chaque euro compte.",
+    subtitle: "Suivez vos revenus, dépenses et épargne en temps réel. Chaque franc compte.",
     illustration: <IllustrationBudget />,
     gradient: "from-emerald-500 to-teal-600",
     bg: "from-emerald-50 to-teal-50",
@@ -124,10 +124,10 @@ const SLIDES = [
     title: "Construisez\nvotre patrimoine",
     subtitle: "Immobilier, actions, épargne… Visualisez votre richesse et faites-la grandir.",
     illustration: <IllustrationPatrimoine />,
-    gradient: "from-violet-500 to-purple-600",
-    bg: "from-violet-50 to-purple-50",
-    dark: "from-violet-950 to-purple-950",
-    accent: "#8b5cf6",
+    gradient: "from-emerald-600 to-emerald-800",
+    bg: "from-emerald-50 to-zinc-50",
+    dark: "from-emerald-950 to-zinc-950",
+    accent: "#059669",
   },
 ];
 

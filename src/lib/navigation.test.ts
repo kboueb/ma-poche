@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { SPACES, SYSTEM_ENTRY, entryForPath, spaceForPath } from "./navigation";
+import { SPACES, SYSTEM_ENTRY, allDestinations, entryForPath, spaceForPath } from "./navigation";
 
 describe("navigation", () => {
   it("range chaque route dans son espace", () => {
@@ -30,5 +30,14 @@ describe("navigation", () => {
   it("garde des navigations courtes", () => {
     expect(SPACES.perso.entries.length).toBeLessThanOrEqual(6);
     expect(SPACES.pro.entries.length).toBeLessThanOrEqual(5);
+  });
+
+  it("liste chaque page une fois, avec son espace, pour la palette", () => {
+    const all = allDestinations();
+    expect(new Set(all.map((d) => d.to)).size).toBe(all.length);
+    expect(all.find((d) => d.to === "/devis")).toMatchObject({ space: "pro", parent: "Factures" });
+    expect(all.find((d) => d.to === "/recurrentes")).toMatchObject({ space: "perso", parent: "Transactions" });
+    expect(all.find((d) => d.to === "/categories")).toMatchObject({ space: null, parent: "Réglages" });
+    expect(all.every((d) => d.keywords.length > 0)).toBe(true);
   });
 });

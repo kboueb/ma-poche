@@ -43,7 +43,7 @@ export default function ProjectTasks({ projectId, hourlyRate }: Props) {
       <h4 className="text-xs font-semibold text-text-secondary mb-2 flex items-center gap-1.5">
         <Timer className="w-3.5 h-3.5" /> Tâches & temps
         {totalMinutes > 0 && (
-          <span className="ml-auto font-mono normal-case">
+          <span className="ml-auto font-num normal-case">
             {formatDuration(totalMinutes)}
             {hourlyRate ? <span className="text-emerald-400"> · {formatCurrency((totalMinutes / 60) * hourlyRate)}</span> : null}
           </span>
@@ -65,7 +65,7 @@ export default function ProjectTasks({ projectId, hourlyRate }: Props) {
                 {t.done && <Check className="w-3 h-3" />}
               </button>
               <span className={`flex-1 truncate ${t.done ? "line-through text-text-muted" : ""}`}>{t.title}</span>
-              {mins > 0 && <span className="font-mono text-text-muted shrink-0">{formatDuration(mins)}</span>}
+              {mins > 0 && <span className="font-num text-text-muted shrink-0">{formatDuration(mins)}</span>}
               {isRunning ? (
                 <button onClick={() => stopTimer()} className="p-1.5 rounded-lg bg-brand-500 text-white shrink-0" title="Stopper">
                   <Square className="w-3 h-3" />

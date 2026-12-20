@@ -15,7 +15,7 @@ export function CategoryBars({ data, total }: { data: Array<{ name: string; valu
         <li key={d.name}>
           <div className="flex items-baseline justify-between gap-3 text-sm">
             <span className="truncate">{d.name}</span>
-            <span className="shrink-0 font-mono tabular-nums text-text-secondary">
+            <span className="shrink-0 font-num tabular-nums text-text-secondary">
               {formatCurrency(d.value)}
               <span className="ml-2 text-xs text-text-muted">{Math.round((d.value / total) * 100)} %</span>
             </span>
@@ -28,7 +28,7 @@ export function CategoryBars({ data, total }: { data: Array<{ name: string; valu
       {rest > 0 && (
         <li className="flex justify-between text-sm text-text-muted pt-1">
           <span>Autres catégories</span>
-          <span className="font-mono tabular-nums">{formatCurrency(rest)}</span>
+          <span className="font-num tabular-nums">{formatCurrency(rest)}</span>
         </li>
       )}
     </ul>

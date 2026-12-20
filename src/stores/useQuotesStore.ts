@@ -156,7 +156,7 @@ export const useQuotesStore = create<QuotesState>((set, get) => ({
       recurring_monthly: false,
       start_date: today,
       deadline: null,
-      color: "#6366f1",
+      color: "#10b981",
       notes: `Créée depuis le devis ${q.number}`,
     });
     if (!project) return null;

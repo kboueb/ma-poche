@@ -19,7 +19,7 @@ export function Card({ children, className, interactive, stagger, style, onClick
       onClick={onClick}
       style={stagger !== undefined ? { ...style, "--stagger": stagger } as CSSProperties : style}
       className={twMerge(clsx(
-        "card",
+        "card min-w-0",
         interactive && "card-interactive cursor-pointer",
         stagger !== undefined && "animate-fade-up",
         className

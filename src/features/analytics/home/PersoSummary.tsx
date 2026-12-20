@@ -40,7 +40,7 @@ export function PersoSummary({ totalBalance, income, expenses, taxOutstanding, t
           className="mt-2 text-left text-sm text-text-secondary hover:text-text-primary transition-colors"
         >
           Disponible réel{" "}
-          <span className="font-mono font-semibold tabular-nums text-text-primary">{formatCurrency(totalBalance - taxOutstanding)}</span>
+          <span className="font-num font-semibold tabular-nums text-text-primary">{formatCurrency(totalBalance - taxOutstanding)}</span>
           <span className="block text-xs text-amber-400">{formatCurrency(taxOutstanding)} à garder pour les impôts</span>
         </button>
       )}

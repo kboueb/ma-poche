@@ -36,3 +36,6 @@ src-tauri/target
 # Build TypeScript incrémental
 tsconfig.tsbuildinfo
 *.tsbuildinfo
+
+# Supabase CLI
+supabase/.temp/

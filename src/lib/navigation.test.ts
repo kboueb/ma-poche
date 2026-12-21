@@ -6,6 +6,7 @@ describe("navigation", () => {
     expect(spaceForPath("/")).toBe("perso");
     expect(spaceForPath("/recurrentes")).toBe("perso");
     expect(spaceForPath("/simulateur")).toBe("perso");
+    expect(spaceForPath("/dettes")).toBe("perso");
     expect(spaceForPath("/pro")).toBe("pro");
     expect(spaceForPath("/devis")).toBe("pro");
     expect(spaceForPath("/temps")).toBe("pro");

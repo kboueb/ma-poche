@@ -40,6 +40,7 @@ const ReportsPage = lazy(() => import("@/features/analytics/ReportsPage"));
 const RecurringTransactionsPage = lazy(() => import("@/features/transactions/RecurringTransactionsPage"));
 const SchedulePage = lazy(() => import("@/features/schedule/SchedulePage"));
 const DebtSimulatorPage = lazy(() => import("@/features/assets/DebtSimulatorPage"));
+const DebtsPage = lazy(() => import("@/features/debts/DebtsPage"));
 const ProjectsPage = lazy(() => import("@/features/projects/ProjectsPage"));
 const TimePage = lazy(() => import("@/features/time/TimePage"));
 const InvoicesPage = lazy(() => import("@/features/invoices/InvoicesPage"));
@@ -75,6 +76,7 @@ function AnimatedRoutes() {
           <Route path="/rapports" element={<ReportsPage />} />
           <Route path="/recurrentes" element={<RecurringTransactionsPage />} />
           <Route path="/echeancier" element={<SchedulePage />} />
+          <Route path="/dettes" element={<DebtsPage />} />
           <Route path="/simulateur" element={<DebtSimulatorPage />} />
           <Route path="/missions" element={<ProjectsPage />} />
           <Route path="/temps" element={<TimePage />} />

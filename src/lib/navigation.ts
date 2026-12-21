@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, ArrowLeftRight, Wallet, PieChart, CalendarClock, Building2,
   Briefcase, ReceiptText, Users, Settings, BarChart3, Repeat, Target, Calculator,
-  FileSignature, Timer, Tag, type LucideIcon,
+  FileSignature, Timer, Tag, HandCoins, type LucideIcon,
 } from "lucide-react";
 
 /**
@@ -58,7 +58,11 @@ export const SPACES: Record<Space, { label: string; home: string; entries: NavEn
       {
         to: "/patrimoine", label: "Patrimoine", icon: Building2, tourClass: "tour-nav-patrimoine",
         keywords: "patrimoine actif passif net immobilier",
-        tabs: [{ to: "/patrimoine", label: "Patrimoine" }, { to: "/simulateur", label: "Simulateur de dettes", icon: Calculator, keywords: "dette credit pret remboursement" }],
+        tabs: [
+          { to: "/patrimoine", label: "Patrimoine" },
+          { to: "/dettes", label: "Dettes", icon: HandCoins, keywords: "dette creance pret emprunt preter rembourser ami famille proche doit" },
+          { to: "/simulateur", label: "Simulateur de dettes", icon: Calculator, keywords: "dette credit pret remboursement" },
+        ],
       },
     ],
   },

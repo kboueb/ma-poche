@@ -334,3 +334,35 @@ export interface InvoicePayment {
   transaction_id: string | null;
   created_at: string;
 }
+
+// Dettes et créances entre particuliers
+/** lent : j'ai prêté, on me doit. borrowed : j'ai emprunté, je dois. */
+export type DebtDirection = "lent" | "borrowed";
+
+export interface PersonalDebtRepayment {
+  id: string;
+  user_id: string;
+  debt_id: string;
+  amount: number;
+  date: string;
+  note: string | null;
+  transaction_id: string | null;
+  created_at: string;
+}
+
+export interface PersonalDebt {
+  id: string;
+  user_id: string;
+  direction: DebtDirection;
+  person_name: string;
+  amount: number;
+  description: string | null;
+  start_date: string;
+  due_date: string | null;
+  /** Classée sans remboursement complet. */
+  closed_at: string | null;
+  notes: string | null;
+  transaction_id: string | null;
+  created_at: string;
+  repayments?: PersonalDebtRepayment[];
+}
